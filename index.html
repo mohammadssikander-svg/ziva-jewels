@@ -283,6 +283,21 @@
           </button>
         </div>
       </div>
+
+    <!-- ABC Necklace Card -->
+    <div class="prod-card group bg-white border border-hairline overflow-hidden flex flex-col justify-between">
+      <div class="prod-img-wrap relative aspect-square bg-cream">
+        <img src="images/abc-necklace.webp" alt="ABC Necklace" class="w-full h-full object-cover">
+        <button onclick="addToCart('abc-necklace')" class="quickadd absolute bottom-4 left-4 right-4 btn-gold py-3 text-[11px] tracking-widest2 uppercase text-center font-medium">Add to Bag</button>
+      </div>
+      <div class="p-5 text-center flex flex-col flex-1 justify-between">
+        <div><span class="text-[10px] tracking-widest2 uppercase text-gold">Necklaces</span><h3 class="font-display text-2xl mt-1 text-charcoal">ABC Necklace</h3></div>
+        <div class="mt-4"><p class="font-body text-base font-semibold text-charcoal mb-3">PKR 900</p>
+          <button onclick="addToCart('abc-necklace')" class="w-full sm:hidden btn-gold py-3 text-[11px] tracking-widest2 uppercase font-medium">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+
     </div>
   </div>
 </section>
@@ -423,6 +438,13 @@ const PRODUCTS = [
     category: "bangles",
     price: 800,
     image: "WhatsApp Image 2026-08-31 at 11.46.25 PM.jpeg"
+  },
+  {
+    id: "abc-necklace",
+    name: "ABC Necklace",
+    category: "necklaces",
+    price: 900,
+    image: "images/abc-necklace.webp"
   }
 ];
 
