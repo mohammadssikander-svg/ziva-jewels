@@ -364,6 +364,7 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
       <button id="auth-switch-btn" type="button" class="underline">Create an account</button>
       <button id="auth-reset-btn" type="button" class="underline text-charcoal/60">Forgot password?</button>
     </div>
+    <section id="account-orders" class="hidden mt-6 border-t border-hairline pt-5"><h3 class="font-display text-2xl mb-3">My Orders</h3><p id="orders-loading" class="text-xs text-charcoal/60"></p><div id="orders-list" class="space-y-3 max-h-64 overflow-y-auto"></div></section>
     <button id="auth-logout-btn" type="button" class="hidden w-full border border-hairline py-3 mt-5 text-xs uppercase tracking-widest">Sign out</button>
   </section>
 </div>
@@ -412,9 +413,10 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
 
     <div class="space-y-3 mb-5">
       <input id="cust-name" type="text" placeholder="Full Name" class="w-full bg-white border border-hairline px-4 py-3 text-sm focus:outline-none focus:border-gold placeholder:text-charcoal/40">
+      <input id="cust-phone" type="tel" autocomplete="tel" placeholder="Phone / WhatsApp Number" class="w-full bg-white border border-hairline px-4 py-3 text-sm focus:outline-none focus:border-gold placeholder:text-charcoal/40">
       <input id="cust-address" type="text" placeholder="Delivery Address" class="w-full bg-white border border-hairline px-4 py-3 text-sm focus:outline-none focus:border-gold placeholder:text-charcoal/40">
       <input id="cust-city" type="text" placeholder="City" class="w-full bg-white border border-hairline px-4 py-3 text-sm focus:outline-none focus:border-gold placeholder:text-charcoal/40">
-      <p id="form-error" class="text-[11px] text-rose hidden">Please fill in your name, address and city to continue.</p>
+      <p id="form-error" class="text-[11px] text-rose hidden">Please fill in your name, phone, address and city to continue.</p>
     </div>
 
     <button id="whatsapp-checkout-btn" class="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white py-4 text-xs tracking-widest2 uppercase font-medium hover:bg-[#1fb958] transition">
@@ -739,12 +741,15 @@ document.querySelectorAll('.category-nav').forEach(link => {
 });
 
 // ---- WHATSAPP CHECKOUT ----
-document.getElementById('whatsapp-checkout-btn').addEventListener('click', () => {
-  const name    = document.getElementById('cust-name').value.trim();
+document.getElementById('whatsapp-checkout-btn').addEventListener('click', async () => {
+  const name = document.getElementById('cust-name').value.trim();
+  const phone = document.getElementById('cust-phone').value.trim();
   const address = document.getElementById('cust-address').value.trim();
-  const city    = document.getElementById('cust-city').value.trim();
-
-  if (!name || !address || !city || cart.length === 0) {
+  const city = document.getElementById('cust-city').value.trim();
+  const auth = window.ZivaSupabase;
+  const user = auth?.currentUser;
+  if (!user) { document.getElementById('account-open-btn')?.click(); showToast('Please sign in before ordering'); return; }
+  if (!name || !phone || !address || !city || cart.length === 0) {
     formErrorEl.classList.remove('hidden');
     return;
   }
@@ -752,7 +757,24 @@ document.getElementById('whatsapp-checkout-btn').addEventListener('click', () =>
 
   const { subtotal } = cartTotals();
 
+  const checkoutButton = document.getElementById('whatsapp-checkout-btn');
+  const originalButtonText = checkoutButton.textContent;
+  checkoutButton.disabled = true;
+  checkoutButton.textContent = 'Saving order…';
+  let savedOrder;
+  try {
+    const payload = { user_id:user.id, customer_name:name, customer_phone:phone, delivery_address:address, city, items:cart.map(item => ({product_id:String(item.id),name:String(item.name),unit_price:Number(item.price),quantity:Number(item.qty),line_total:Number(item.price*item.qty)})), subtotal, shipping:0, total:subtotal, payment_method:'Cash on Delivery', status:'awaiting_confirmation' };
+    const { data, error } = await auth.client.from('ziva_orders').insert(payload).select('id,order_number').single();
+    if (error) throw error;
+    savedOrder = data;
+  } catch (error) {
+    console.error(error);
+    formErrorEl.textContent = 'Could not save your order. Please try again.';
+    formErrorEl.classList.remove('hidden');
+    checkoutButton.disabled = false; checkoutButton.textContent = originalButtonText; return;
+  }
   let message = `Hello Ziva Jewels! I'd like to place an order (Cash on Delivery).\n\n`;
+  message += `*Order Number:* ${savedOrder.order_number}\n`;
   message += `*Order Details:*\n`;
   cart.forEach((item, idx) => {
     message += `${idx + 1}. ${item.name} — Qty: ${item.qty} — ${formatPKR(item.price * item.qty)}\n`;
@@ -762,6 +784,7 @@ document.getElementById('whatsapp-checkout-btn').addEventListener('click', () =>
   message += `\n*Total:* ${formatPKR(subtotal)}\n`;
   message += `\n*Customer Details:*\n`;
   message += `Name: ${name}\n`;
+  message += `Phone: ${phone}\n`;
   message += `Address: ${address}\n`;
   message += `City: ${city}\n`;
   message += `\nPlease confirm my order. Thank you!`;
@@ -770,6 +793,9 @@ document.getElementById('whatsapp-checkout-btn').addEventListener('click', () =>
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
   const orderWindow = window.open(whatsappUrl, '_blank');
   if (!orderWindow) window.location.href = whatsappUrl;
+  cart = []; saveCart(); renderCart();
+  checkoutButton.disabled = false; checkoutButton.textContent = originalButtonText;
+  showToast('Order ' + savedOrder.order_number + ' saved');
 });
 
 // ---- NAV SHADOW ON SCROLL ----
@@ -819,6 +845,33 @@ renderCart();
   const accountBtn = document.getElementById("account-open-btn");
   let mode = "login";
   let currentUser = null;
+  window.ZivaSupabase = { client, get currentUser() { return currentUser; } };
+  const ordersSection = document.getElementById("account-orders");
+  const ordersLoading = document.getElementById("orders-loading");
+  const ordersList = document.getElementById("orders-list");
+  async function loadAccountOrders() {
+    if (!currentUser) return;
+    ordersSection.classList.remove("hidden");
+    ordersLoading.textContent = "Loading your orders…";
+    ordersList.replaceChildren();
+    const { data, error } = await client.from("ziva_orders").select("order_number,items,total,status,created_at").eq("user_id", currentUser.id).order("created_at", {ascending:false}).limit(50);
+    ordersLoading.textContent = "";
+    if (error) { ordersLoading.textContent = "Could not load your orders. Please try again."; return; }
+    if (!data?.length) { ordersLoading.textContent = "No orders yet. Your purchases will appear here."; return; }
+    const labels = {awaiting_confirmation:"Awaiting confirmation",confirmed:"Confirmed",processing:"Processing",dispatched:"Dispatched",delivered:"Delivered",cancelled:"Cancelled"};
+    data.forEach(order => {
+      const card = document.createElement("article"); card.className = "border border-hairline p-3 text-xs";
+      const head = document.createElement("div"); head.className = "flex justify-between gap-2 font-semibold";
+      const number = document.createElement("span"); number.textContent = order.order_number;
+      const status = document.createElement("span"); status.textContent = labels[order.status] || order.status;
+      head.append(number,status);
+      const products = document.createElement("p"); products.className = "text-charcoal/60 mt-2";
+      products.textContent = (Array.isArray(order.items) ? order.items : []).map(item => item.name + " × " + item.quantity).join(", ");
+      const total = document.createElement("p"); total.className = "font-semibold mt-2"; total.textContent = "PKR " + Number(order.total).toLocaleString("en-PK");
+      const date = document.createElement("p"); date.className = "text-charcoal/40 mt-1"; date.textContent = new Date(order.created_at).toLocaleDateString();
+      card.append(head,products,total,date); ordersList.appendChild(card);
+    });
+  }
 
   function say(text, isError = false) {
     message.textContent = text;
@@ -832,6 +885,7 @@ renderCart();
     passwordInput.required = true;
     actions.classList.remove("hidden");
     logoutBtn.classList.add("hidden");
+    ordersSection?.classList.add("hidden");
     form.classList.remove("hidden");
     if (mode === "reset-password") {
       title.textContent = "Set a new password";
@@ -880,6 +934,7 @@ renderCart();
     actions.classList.add("hidden");
     logoutBtn.classList.remove("hidden");
     message.textContent = "";
+    loadAccountOrders();
   }
   accountBtn?.addEventListener("click", open);
   document.getElementById("auth-close-btn")?.addEventListener("click", close);
@@ -943,6 +998,7 @@ renderCart();
     if (error) say(error.message, true);
     else {
       currentUser = null;
+      ordersSection?.classList.add("hidden");
       setMode("login");
       say("You have signed out.");
     }
