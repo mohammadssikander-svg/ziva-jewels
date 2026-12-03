@@ -41,21 +41,21 @@
 :root{--zg:#19372f;--zd:#102a24;--zi:#f7f4ed;--zb:#b89a62;--zl:#ded7c9}
 html{scroll-behavior:smooth;scroll-padding-top:104px}
 body{background:var(--zi);color:var(--zg)}
-#navbar{background:rgba(247,244,237,.98)!important;border-color:var(--zl)!important}
-#navbar>div:first-child{height:106px}
-.site-logo{width:132px;height:104px;object-fit:contain;mix-blend-mode:multiply}
+#navbar{background:rgba(253,252,248,.99)!important;border-color:#e9e4da!important}
+#navbar>div:first-child{height:96px}
+.site-logo{width:124px;height:94px;object-fit:contain;mix-blend-mode:multiply}
 .footer-logo{width:146px;height:124px;object-fit:contain;background:var(--zi);padding:2px;border-radius:0}
-.nav-link{color:var(--zg);letter-spacing:.19em}
+.nav-link{color:#263a33;letter-spacing:.13em;white-space:nowrap;font-size:11px}
 .nav-link:after{background:var(--zb)}
-#mobile-menu{background:var(--zi);border-color:var(--zl)}
+#mobile-menu{background:#fdfcf8;border-color:#e9e4da}
 #home{height:84vh;min-height:620px;background:var(--zd)}
-#home>img{filter:saturate(.7) brightness(.68)}
-#home>div:nth-of-type(1){background:linear-gradient(90deg,rgba(16,42,36,.9),rgba(16,42,36,.58) 55%,rgba(16,42,36,.12))}
+#home>img{filter:saturate(.9) brightness(.98) contrast(.98)}
+#home>div:nth-of-type(1){background:linear-gradient(90deg,rgba(18,43,36,.68),rgba(18,43,36,.38) 52%,rgba(18,43,36,.12))}
 #home .luxury-panel{background:transparent;border:0;box-shadow:none;border-radius:0;max-width:900px;text-align:left;margin-left:max(2rem,calc((100vw - 1180px)/2));padding:3rem 2rem}
 #home .luxury-panel>img{display:none}
 #home .luxury-panel>p:first-of-type{color:#d8c6a0;letter-spacing:.28em}
-#home h1{color:var(--zi);font-size:clamp(3.4rem,7vw,6.5rem);max-width:780px}
-#home .luxury-panel>p:not(:first-of-type){color:rgba(247,244,237,.84);margin-left:0}
+#home h1{color:#fffefa;font-size:clamp(3.4rem,7vw,6.5rem);max-width:780px;text-shadow:0 2px 18px rgba(0,0,0,.12)}
+#home .luxury-panel>p:not(:first-of-type){color:rgba(255,254,250,.94);margin-left:0}
 .btn-gold{background:var(--zg);color:var(--zi);border:1px solid var(--zg);transition:all .25s}
 .btn-gold:hover{background:var(--zb);border-color:var(--zb);color:var(--zd)}
 .section-kicker{color:#927849;letter-spacing:.25em}
@@ -63,11 +63,11 @@ body{background:var(--zi);color:var(--zg)}
 .ring-frame:before{border-color:var(--zb)}
 .prod-card{border-radius:4px;border-color:var(--zl);background:#fcfbf8;box-shadow:0 4px 18px rgba(25,55,47,.045)}
 .prod-card:hover{box-shadow:0 14px 32px rgba(25,55,47,.1)}
-.prod-img-wrap{background:#eeeae1}
+.prod-img-wrap{background:#f4f2ed}
 .prod-card .font-display{color:var(--zg)}
 .prod-card .text-gold{color:#927849}
 #product-search,#category-filter,#product-sort{background:#fcfbf8;border-color:var(--zl);color:var(--zg);border-radius:2px}
-#about{background:#eeeae1;max-width:none}
+#about{background:#f4f1e9;max-width:none}
 #about>*{max-width:800px;margin-left:auto;margin-right:auto}
 #about h2{color:var(--zg)}
 #about .text-gold{color:#927849}
@@ -78,8 +78,8 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
 #toast{background:var(--zg);color:var(--zi)}
 :focus-visible{outline:2px solid var(--zb);outline-offset:3px}
 ::selection{background:#d8c6a0;color:var(--zd)}
-@media(max-width:640px){
- #navbar>div:first-child{height:88px}
+@media(max-width:1023px){
+ #navbar>div:first-child{height:82px}
  .site-logo{width:112px;height:88px}
  #home{height:78vh;min-height:580px}
  #home .luxury-panel{margin:0 1rem;padding:2rem .5rem;text-align:center}
@@ -98,7 +98,7 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
   <div class="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between h-20">
 
     <!-- mobile menu btn -->
-    <button id="mobile-menu-btn" class="md:hidden flex flex-col gap-[5px] w-7" aria-label="Open menu">
+    <button id="mobile-menu-btn" class="lg:hidden flex flex-col gap-[5px] w-7" aria-label="Open menu">
       <span class="h-[1px] w-full bg-charcoal"></span>
       <span class="h-[1px] w-full bg-charcoal"></span>
       <span class="h-[1px] w-3/4 bg-charcoal"></span>
@@ -108,18 +108,24 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
     <a href="#home" class="mx-auto md:mx-0 text-center flex items-center justify-center" aria-label="Ziva Jewels home"><img src="images/ziva-logo.svg" alt="Ziva Jewels" class="site-logo"></a>
 
     <!-- links -->
-    <nav class="hidden md:flex items-center gap-10 text-[13px] tracking-widest2 uppercase">
-      <a href="#collections" class="nav-link">Collections</a>
-      <a href="#catalog" class="nav-link">Catalog</a>
-      <a href="#about" class="nav-link">About Us</a>
+    <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[11px] uppercase" aria-label="Jewelry categories">
+      <a href="#catalog" class="nav-link category-nav" data-category="necklaces">Necklaces</a>
+      <a href="#catalog" class="nav-link category-nav" data-category="bracelets">Bracelets</a>
+      <a href="#catalog" class="nav-link category-nav" data-category="bangles">Bangles</a>
+      <a href="#catalog" class="nav-link category-nav" data-category="earrings">Earrings</a>
+      <a href="#catalog" class="nav-link category-nav" data-category="rings">Rings</a>
+      <a href="#catalog" class="nav-link category-nav" data-category="anklets">Anklets</a>
+      <a href="#catalog" class="nav-link category-nav" data-category="watches">Watches</a>
+      <a href="#about" class="nav-link">About</a>
     </nav>
 
 
     <!-- customer account -->
-    <button id="account-open-btn" class="flex items-center justify-center w-10 h-10" aria-label="Customer account" title="Sign in or create account">
+    <button id="account-open-btn" class="flex items-center justify-center gap-2 h-10 px-2 text-[11px] uppercase tracking-wider whitespace-nowrap" aria-label="Sign in or create account" title="Sign in or create account">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.3">
         <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-1v6m3-3h-6"/>
       </svg>
+      <span>Sign In</span>
     </button>
 
     <!-- cart -->
@@ -132,9 +138,14 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
   </div>
 
   <!-- mobile dropdown -->
-  <div id="mobile-menu" class="hidden md:hidden flex-col items-center gap-6 py-6 text-[13px] tracking-widest2 uppercase border-t border-hairline bg-cream">
-    <a href="#collections" class="nav-link">Collections</a>
-    <a href="#catalog" class="nav-link">Catalog</a>
+  <div id="mobile-menu" class="hidden lg:hidden flex-col items-center gap-5 py-6 text-[12px] uppercase border-t border-hairline bg-cream" aria-label="Jewelry categories">
+    <a href="#catalog" class="nav-link category-nav" data-category="necklaces">Necklaces</a>
+    <a href="#catalog" class="nav-link category-nav" data-category="bracelets">Bracelets</a>
+    <a href="#catalog" class="nav-link category-nav" data-category="bangles">Bangles</a>
+    <a href="#catalog" class="nav-link category-nav" data-category="earrings">Earrings</a>
+    <a href="#catalog" class="nav-link category-nav" data-category="rings">Rings</a>
+    <a href="#catalog" class="nav-link category-nav" data-category="anklets">Anklets</a>
+    <a href="#catalog" class="nav-link category-nav" data-category="watches">Watches</a>
     <a href="#about" class="nav-link">About Us</a>
   </div>
 </header>
@@ -709,6 +720,16 @@ document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('cli
   mobileMenu.classList.add('hidden');
   mobileMenu.classList.remove('flex');
 }));
+
+document.querySelectorAll('.category-nav').forEach(link => {
+  link.addEventListener('click', () => {
+    const selectedCategory = link.dataset.category;
+    if (categoryFilter && selectedCategory) {
+      categoryFilter.value = selectedCategory;
+      renderProducts();
+    }
+  });
+});
 
 // ---- WHATSAPP CHECKOUT ----
 document.getElementById('whatsapp-checkout-btn').addEventListener('click', () => {
