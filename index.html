@@ -183,7 +183,7 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
     <!-- Bangles -->
     <a href="#catalog" class="group flex flex-col items-center text-center">
       <div class="ring-frame w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden mb-5 shadow-sm">
-        <img src="WhatsApp Image 2026-08-31 at 11.46.25 PM.jpeg"
+        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600&auto=format&fit=crop"
              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600&auto=format&fit=crop'"
              alt="Bangles collection" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
       </div>
@@ -271,18 +271,9 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
     Ziva Jewels began with a simple belief — that fine jewelry should feel personal, not precious to the point of untouchable. Every piece we design is meant to be worn daily, layered freely, and passed down. Sourced with care and finished by hand, our collections sit at the quiet intersection of heritage craftsmanship and modern minimalism.
   </p>
   <div class="grid grid-cols-3 gap-6 mt-14 max-w-xl mx-auto">
-    <div>
-      <p class="font-display text-3xl md:text-4xl text-gold mb-1">10k+</p>
-      <p class="text-[11px] tracking-widest2 uppercase text-charcoal/60">Happy Clients</p>
-    </div>
-    <div>
-      <p class="font-display text-3xl md:text-4xl text-gold mb-1">100%</p>
-      <p class="text-[11px] tracking-widest2 uppercase text-charcoal/60">Handcrafted</p>
-    </div>
-    <div>
-      <p class="font-display text-3xl md:text-4xl text-gold mb-1">COD</p>
-      <p class="text-[11px] tracking-widest2 uppercase text-charcoal/60">Nationwide</p>
-    </div>
+    <div><p class="font-display text-2xl md:text-3xl text-gold mb-1">Thoughtful</p><p class="text-[11px] tracking-widest2 uppercase text-charcoal/60">Design</p></div>
+    <div><p class="font-display text-2xl md:text-3xl text-gold mb-1">Everyday</p><p class="text-[11px] tracking-widest2 uppercase text-charcoal/60">Elegance</p></div>
+    <div><p class="font-display text-2xl md:text-3xl text-gold mb-1">Pakistan</p><p class="text-[11px] tracking-widest2 uppercase text-charcoal/60">Delivery</p></div>
   </div>
 </section>
 
@@ -409,14 +400,16 @@ const PRODUCTS = [
   }
 ];
 
-// ---- STATE ----
-let cart = loadCart(); // { id, name, price, qty }
-
 // ---- CART PERSISTENCE ----
-const CART_STORAGE_KEY = 'ziva-jewels-cart-v1';
+const CART_STORAGE_KEY = 'ziva-jewels-cart-v2';
+const LEGACY_CART_STORAGE_KEY = 'ziva-jewels-cart-v1';
+
+// ---- STATE ----
+let cart = loadCart(); // { id, name, price, image, qty }
 function loadCart() {
   try {
-    const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+    const raw = localStorage.getItem(CART_STORAGE_KEY) ?? localStorage.getItem(LEGACY_CART_STORAGE_KEY) ?? '[]';
+    const saved = JSON.parse(raw);
     if (!Array.isArray(saved)) return [];
     return saved.map(savedItem => {
       const product = PRODUCTS.find(p => p.id === savedItem.id);
@@ -613,11 +606,11 @@ function renderCart() {
 
   cart.forEach(item => {
     const product = PRODUCTS.find(p => p.id === item.id);
-    item.image = item.image || (product && product.image) || 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop';
+    item.image = (product && product.image) || item.image || 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop';
     const line = document.createElement('div');
     line.className = 'cart-line py-4 flex items-start gap-4';
     line.innerHTML = `
-      <img class="cart-product-image" src="${(PRODUCTS.find(p => p.id === item.id)?.image) || item.image || 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop'}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop'">
+      <img class="cart-product-image" src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop'">
       <div class="flex-1 min-w-0">
         <p class="font-display text-lg leading-snug">${item.name}</p>
         <p class="text-xs text-charcoal/50 mb-2">${formatPKR(item.price)} each</p>
@@ -706,7 +699,8 @@ document.getElementById('whatsapp-checkout-btn').addEventListener('click', () =>
 
   const encodedMessage = encodeURIComponent(message);
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
-  window.open(whatsappUrl, '_blank');
+  const orderWindow = window.open(whatsappUrl, '_blank');
+  if (!orderWindow) window.location.href = whatsappUrl;
 });
 
 // ---- NAV SHADOW ON SCROLL ----
