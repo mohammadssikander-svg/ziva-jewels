@@ -38,87 +38,56 @@
 </script>
 
 <style>
-  html { scroll-behavior: smooth; }
-  body { background:#FAF9F6; }
-  :focus-visible { outline:2px solid #B08D3B; outline-offset:3px; }
-  .site-logo { width:78px; height:68px; object-fit:contain; mix-blend-mode:multiply; }
-  .footer-logo { width:118px; height:102px; object-fit:contain; background:#fbfbf7; border-radius:8px; padding:5px; }
-  .prod-card { border-radius:14px; box-shadow:0 5px 22px rgba(25,25,20,.045); transition:transform .35s ease, box-shadow .35s ease; }
-  .prod-card:hover { transform:translateY(-6px); box-shadow:0 18px 42px rgba(25,25,20,.11); }
-  .prod-img-wrap { background:#f1eee8; }
-  .cart-product-image { width:96px; height:112px; object-fit:cover; flex-shrink:0; background:#f0ede7; border-radius:10px; }
-  .luxury-panel { background:rgba(250,249,246,.94); border:1px solid rgba(228,218,203,.8); box-shadow:0 18px 60px rgba(20,20,16,.08); }
-  .section-kicker { letter-spacing:.28em; text-transform:uppercase; font-size:10px; color:#B08D3B; }
-  button, a { -webkit-tap-highlight-color:transparent; }
-  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
-  @media (max-width:640px) { .quickadd { opacity:1; transform:none; } .site-logo { width:62px; height:58px; } }
-
-  ::selection { background: #E8C39E; color:#1A1A1A; }
-
-  /* thin gold underline reveal on nav links */
-  .nav-link { position: relative; }
-  .nav-link::after {
-    content:'';
-    position:absolute; left:0; bottom:-4px;
-    width:0%; height:1px; background:#D4AF37;
-    transition: width .35s ease;
-  }
-  .nav-link:hover::after { width:100%; }
-
-  /* signature: rotating fine gold ring frame on category circles */
-  .ring-frame { position:relative; }
-  .ring-frame::before{
-    content:'';
-    position:absolute; inset:-10px;
-    border:1px solid #D4AF37;
-    border-radius:9999px;
-    opacity:.55;
-    transition: inset .5s ease, opacity .5s ease, transform .5s ease;
-  }
-  .ring-frame:hover::before{
-    inset:-16px;
-    opacity:1;
-    transform: rotate(20deg);
-  }
-
-  /* product card image zoom */
-  .prod-img-wrap { overflow:hidden; }
-  .prod-img-wrap img { transition: transform .8s cubic-bezier(.22,1,.36,1); }
-  .prod-card:hover .prod-img-wrap img { transform: scale(1.08); }
-
-  .quickadd { transform: translateY(12px); opacity:0; transition: all .35s ease; }
-  .prod-card:hover .quickadd { transform: translateY(0); opacity:1; }
-
-  /* star rating */
-  .stars { letter-spacing:2px; }
-
-  /* cart drawer */
-  #cart-drawer { transition: transform .45s cubic-bezier(.22,1,.36,1); }
-  #cart-overlay { transition: opacity .4s ease; }
-
-  /* thin gold divider with center diamond */
-  .divider { display:flex; align-items:center; justify-content:center; gap:14px; }
-  .divider span.line { width:64px; height:1px; background:#D4AF37; }
-  .divider span.dot { width:6px; height:6px; background:#D4AF37; transform:rotate(45deg); }
-
-  /* fade up on load */
-  @keyframes fadeUp { from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
-  .fade-up { animation: fadeUp 1s ease both; }
-  .fade-up.delay-1{ animation-delay:.15s; }
-  .fade-up.delay-2{ animation-delay:.3s; }
-  .fade-up.delay-3{ animation-delay:.45s; }
-
-  .btn-gold {
-    background:#1A1A1A; color:#FAF9F6;
-    transition: background .3s ease, color .3s ease, letter-spacing .3s ease;
-  }
-  .btn-gold:hover { background:#D4AF37; color:#1A1A1A; }
-
-  input[type=number]::-webkit-inner-spin-button { opacity:1; }
-
-  ::-webkit-scrollbar { width:8px; }
-  ::-webkit-scrollbar-thumb { background:#E8C39E; border-radius:8px; }
-  ::-webkit-scrollbar-track { background:#FAF9F6; }
+:root{--zg:#19372f;--zd:#102a24;--zi:#f7f4ed;--zb:#b89a62;--zl:#ded7c9}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{background:var(--zi);color:var(--zg)}
+#navbar{background:rgba(247,244,237,.98)!important;border-color:var(--zl)!important}
+#navbar>div:first-child{height:106px}
+.site-logo{width:132px;height:104px;object-fit:contain;mix-blend-mode:multiply}
+.footer-logo{width:146px;height:124px;object-fit:contain;background:var(--zi);padding:2px;border-radius:0}
+.nav-link{color:var(--zg);letter-spacing:.19em}
+.nav-link:after{background:var(--zb)}
+#mobile-menu{background:var(--zi);border-color:var(--zl)}
+#home{height:84vh;min-height:620px;background:var(--zd)}
+#home>img{filter:saturate(.7) brightness(.68)}
+#home>div:nth-of-type(1){background:linear-gradient(90deg,rgba(16,42,36,.9),rgba(16,42,36,.58) 55%,rgba(16,42,36,.12))}
+#home .luxury-panel{background:transparent;border:0;box-shadow:none;border-radius:0;max-width:900px;text-align:left;margin-left:max(2rem,calc((100vw - 1180px)/2));padding:3rem 2rem}
+#home .luxury-panel>img{display:none}
+#home .luxury-panel>p:first-of-type{color:#d8c6a0;letter-spacing:.28em}
+#home h1{color:var(--zi);font-size:clamp(3.4rem,7vw,6.5rem);max-width:780px}
+#home .luxury-panel>p:not(:first-of-type){color:rgba(247,244,237,.84);margin-left:0}
+.btn-gold{background:var(--zg);color:var(--zi);border:1px solid var(--zg);transition:all .25s}
+.btn-gold:hover{background:var(--zb);border-color:var(--zb);color:var(--zd)}
+.section-kicker{color:#927849;letter-spacing:.25em}
+.divider span.line,.divider span.dot{background:var(--zb)}
+.ring-frame:before{border-color:var(--zb)}
+.prod-card{border-radius:4px;border-color:var(--zl);background:#fcfbf8;box-shadow:0 4px 18px rgba(25,55,47,.045)}
+.prod-card:hover{box-shadow:0 14px 32px rgba(25,55,47,.1)}
+.prod-img-wrap{background:#eeeae1}
+.prod-card .font-display{color:var(--zg)}
+.prod-card .text-gold{color:#927849}
+#product-search,#category-filter,#product-sort{background:#fcfbf8;border-color:var(--zl);color:var(--zg);border-radius:2px}
+#about{background:#eeeae1;max-width:none}
+#about>*{max-width:800px;margin-left:auto;margin-right:auto}
+#about h2{color:var(--zg)}
+#about .text-gold{color:#927849}
+footer{background:var(--zg)!important;color:var(--zi)!important}
+#cart-drawer{background:var(--zi);color:var(--zg)}
+#cart-drawer .border-hairline{border-color:var(--zl)}
+.cart-product-image{width:104px;height:116px;object-fit:contain;flex-shrink:0;background:#eeeae1;border-radius:2px}
+#toast{background:var(--zg);color:var(--zi)}
+:focus-visible{outline:2px solid var(--zb);outline-offset:3px}
+::selection{background:#d8c6a0;color:var(--zd)}
+@media(max-width:640px){
+ #navbar>div:first-child{height:88px}
+ .site-logo{width:112px;height:88px}
+ #home{height:78vh;min-height:580px}
+ #home .luxury-panel{margin:0 1rem;padding:2rem .5rem;text-align:center}
+ #home .luxury-panel>p:not(:first-of-type){margin-left:auto}
+ #home h1{font-size:clamp(3rem,13vw,4.4rem)}
+ .footer-logo{width:136px;height:116px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade-up{animation:none}}
 </style>
 </head>
 
@@ -167,10 +136,9 @@
   <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1600&auto=format&fit=crop"
        onerror="this.onerror=null;this.src='https://picsum.photos/seed/zivahero/1600/1000'"
        alt="Fine gold jewelry laid on marble" class="absolute inset-0 w-full h-full object-cover">
-  <div class="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-charcoal/35 to-charcoal/60"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/55 to-charcoal/15"></div>
 
-  <div class="relative z-10 text-center px-6 fade-up luxury-panel rounded-2xl py-10 md:py-14 max-w-3xl mx-5 md:mx-0">
-    <img src="images/ziva-logo.svg" alt="Ziva Jewels" class="w-24 h-20 object-contain mx-auto mb-3">
+  <div class="relative z-10 text-left px-6 fade-up luxury-panel max-w-4xl">
     <p class="tracking-widest2 uppercase text-rosegold text-xs md:text-sm mb-5">The Ziva Signature Edit</p>
     <h1 class="font-display text-5xl sm:text-6xl md:text-7xl text-cream leading-[1.08] mb-6">
       Timeless Elegance,<br class="hidden sm:block"> <span class="italic">Modern</span> Charm
@@ -649,7 +617,7 @@ function renderCart() {
     const line = document.createElement('div');
     line.className = 'cart-line py-4 flex items-start gap-4';
     line.innerHTML = `
-      <img class="cart-product-image" src="${item.image || (PRODUCTS.find(p => p.id === item.id)?.image || '')}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop'">
+      <img class="cart-product-image" src="${(PRODUCTS.find(p => p.id === item.id)?.image) || item.image || 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop'}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop'">
       <div class="flex-1 min-w-0">
         <p class="font-display text-lg leading-snug">${item.name}</p>
         <p class="text-xs text-charcoal/50 mb-2">${formatPKR(item.price)} each</p>
