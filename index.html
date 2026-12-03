@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ziva Jewels — Timeless Elegance, Modern Charm</title>
-<meta name="description" content="Ziva Jewels — delicate fine jewelry, necklaces, earrings, rings, bracelets, bangles, anklets & watches. Order via WhatsApp, Cash on Delivery.">
+<meta name="description" content="Discover elegant everyday jewelry at Ziva Jewels. Shop necklaces, bangles, bracelets, earrings and more across Pakistan."><meta name="theme-color" content="#fbfbf7"><link rel="icon" type="image/svg+xml" href="images/ziva-logo.svg">
 
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
@@ -40,6 +40,14 @@
 <style>
   html { scroll-behavior: smooth; }
   body { background:#FAF9F6; }
+  :focus-visible { outline:2px solid #B08D3B; outline-offset:3px; }
+  .site-logo { width:72px; height:66px; object-fit:contain; mix-blend-mode:multiply; }
+  .footer-logo { width:104px; height:90px; object-fit:contain; mix-blend-mode:screen; }
+  .prod-card { border-radius:3px; box-shadow:0 3px 18px rgba(25,25,20,.035); transition:transform .35s ease, box-shadow .35s ease; }
+  .prod-card:hover { transform:translateY(-5px); box-shadow:0 16px 34px rgba(25,25,20,.09); }
+  .prod-img-wrap { background:#f1eee8; }
+  .cart-product-image { width:88px; height:104px; object-fit:cover; flex-shrink:0; background:#f0ede7; }
+  @media (max-width:640px) { .quickadd { opacity:1; transform:none; } .site-logo { width:62px; height:58px; } }
 
   ::selection { background: #E8C39E; color:#1A1A1A; }
 
@@ -124,9 +132,7 @@
     </button>
 
     <!-- Brand -->
-    <a href="#home" class="mx-auto md:mx-0 text-center">
-      <span class="font-display text-3xl md:text-[34px] tracking-wide">Ziva <span class="italic text-gold">Jewels</span></span>
-    </a>
+    <a href="#home" class="mx-auto md:mx-0 text-center flex items-center justify-center" aria-label="Ziva Jewels home"><img src="images/ziva-logo.svg" alt="Ziva Jewels" class="site-logo"></a>
 
     <!-- links -->
     <nav class="hidden md:flex items-center gap-10 text-[13px] tracking-widest2 uppercase">
@@ -308,7 +314,7 @@
 <!-- ============ FOOTER ============ -->
 <footer class="bg-charcoal text-cream/80 pt-16 pb-8 px-6 md:px-10">
   <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
-    <span class="font-display text-3xl text-cream mb-3">Ziva <span class="italic text-gold">Jewels</span></span>
+    <a href="#home" class="mb-3" aria-label="Ziva Jewels home"><img src="images/ziva-logo.svg" alt="Ziva Jewels" class="footer-logo"></a>
     <p class="text-[13px] tracking-widest2 uppercase text-cream/50 mb-8">Timeless Elegance, Modern Charm</p>
 
     <div class="flex items-center gap-7 mb-10">
@@ -441,7 +447,7 @@ function loadCart() {
       const product = PRODUCTS.find(p => p.id === savedItem.id);
       const qty = Number.parseInt(savedItem.qty, 10);
       return product && Number.isInteger(qty) && qty > 0
-        ? { id: product.id, name: product.name, price: product.price, qty: Math.min(qty, 99) }
+        ? { id: product.id, name: product.name, price: product.price, image: product.image, qty: Math.min(qty, 99) }
         : null;
     }).filter(Boolean);
   } catch (error) {
@@ -571,7 +577,7 @@ function addToCart(id) {
   if (existing) {
     existing.qty += 1;
   } else {
-    cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+    cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, qty: 1 });
   }
   saveCart();
   renderCart();
@@ -632,7 +638,8 @@ function renderCart() {
     const line = document.createElement('div');
     line.className = 'cart-line py-4 flex items-start gap-4';
     line.innerHTML = `
-      <div class="flex-1">
+      <img class="cart-product-image" src="${item.image || (PRODUCTS.find(p => p.id === item.id)?.image || '')}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop'">
+      <div class="flex-1 min-w-0">
         <p class="font-display text-lg leading-snug">${item.name}</p>
         <p class="text-xs text-charcoal/50 mb-2">${formatPKR(item.price)} each</p>
         <div class="flex items-center gap-3">
