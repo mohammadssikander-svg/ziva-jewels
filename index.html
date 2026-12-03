@@ -49,7 +49,9 @@ body{background:var(--zi);color:var(--zg)}
 .nav-link:after{background:var(--zb)}
 #mobile-menu{background:#fdfcf8;border-color:#e9e4da}
 #home{height:84vh;min-height:620px;background:var(--zd)}
-#home>img{filter:saturate(.9) brightness(.98) contrast(.98)}
+#home>img,#home>video{filter:saturate(.92) brightness(.96) contrast(1.02)}
+#home>video{z-index:0}
+#home>img{z-index:0}
 #home>div:nth-of-type(1){background:linear-gradient(90deg,rgba(18,43,36,.68),rgba(18,43,36,.38) 52%,rgba(18,43,36,.12))}
 #home .luxury-panel{background:transparent;border:0;box-shadow:none;border-radius:0;max-width:900px;text-align:left;margin-left:max(2rem,calc((100vw - 1180px)/2));padding:3rem 2rem}
 #home .luxury-panel>img{display:none}
@@ -155,17 +157,22 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
   <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1600&auto=format&fit=crop"
        onerror="this.onerror=null;this.src='https://picsum.photos/seed/zivahero/1600/1000'"
        alt="Fine gold jewelry laid on marble" class="absolute inset-0 w-full h-full object-cover">
-  <div class="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/55 to-charcoal/15"></div>
+  <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="metadata"
+         poster="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1600&auto=format&fit=crop"
+         aria-hidden="true">
+    <source src="videos/ziva-hero.mp4" type="video/mp4">
+  </video>
+  <div class="absolute inset-0 bg-gradient-to-r from-charcoal/75 via-charcoal/40 to-charcoal/10"></div>
 
   <div class="relative z-10 text-left px-6 fade-up luxury-panel max-w-4xl">
-    <p class="tracking-widest2 uppercase text-rosegold text-xs md:text-sm mb-5">The Ziva Signature Edit</p>
+    <p class="tracking-widest2 uppercase text-rosegold text-xs md:text-sm mb-5">Everyday Luxury, Beautifully Yours</p>
     <h1 class="font-display text-5xl sm:text-6xl md:text-7xl text-cream leading-[1.08] mb-6">
-      Timeless Elegance,<br class="hidden sm:block"> <span class="italic">Modern</span> Charm
+      Jewellery that<br class="hidden sm:block"> <span class="italic">makes you shine.</span>
     </h1>
     <p class="text-cream/80 max-w-md mx-auto mb-9 text-[15px] leading-relaxed">
-      Delicately crafted pieces for the woman who wears her own light. Explore our exclusive collections made to last a lifetime.
+      Discover thoughtfully chosen pieces that bring a little elegance to every moment.
     </p>
-    <a href="#collections" class="btn-gold inline-block px-10 py-4 text-xs tracking-widest2 uppercase">Explore Categories</a>
+    <a href="#catalog" class="btn-gold inline-block px-10 py-4 text-xs tracking-widest2 uppercase">Shop the Collection</a>
   </div>
 
   <div class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 text-cream/70 text-[10px] tracking-widest2 uppercase">Scroll</div>
