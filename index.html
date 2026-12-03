@@ -42,7 +42,7 @@
   body { background:#FAF9F6; }
   :focus-visible { outline:2px solid #B08D3B; outline-offset:3px; }
   .site-logo { width:72px; height:66px; object-fit:contain; mix-blend-mode:multiply; }
-  .footer-logo { width:104px; height:90px; object-fit:contain; mix-blend-mode:screen; }
+  .footer-logo { width:104px; height:90px; object-fit:contain; background:#fbfbf7; border-radius:2px; padding:4px; }
   .prod-card { border-radius:3px; box-shadow:0 3px 18px rgba(25,25,20,.035); transition:transform .35s ease, box-shadow .35s ease; }
   .prod-card:hover { transform:translateY(-5px); box-shadow:0 16px 34px rgba(25,25,20,.09); }
   .prod-img-wrap { background:#f1eee8; }
@@ -575,6 +575,7 @@ function addToCart(id) {
   if (!product) return;
   const existing = cart.find(item => item.id === id);
   if (existing) {
+    if (existing.qty >= 99) { showToast('Maximum quantity is 99'); return; }
     existing.qty += 1;
   } else {
     cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, qty: 1 });
@@ -588,7 +589,7 @@ function addToCart(id) {
 function updateQty(id, delta) {
   const item = cart.find(i => i.id === id);
   if (!item) return;
-  item.qty += delta;
+  item.qty = Math.min(99, item.qty + delta);
   if (item.qty <= 0) {
     cart = cart.filter(i => i.id !== id);
   }
@@ -681,6 +682,9 @@ function closeCart() {
 document.getElementById('cart-open-btn').addEventListener('click', openCart);
 document.getElementById('cart-close-btn').addEventListener('click', closeCart);
 cartOverlay.addEventListener('click', closeCart);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeCart();
+});
 
 // ---- MOBILE MENU ----
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
