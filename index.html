@@ -256,50 +256,30 @@
     <p class="text-charcoal/60 mt-3 text-sm">Handpicked fine pieces designed for everyday elegance</p>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-    <!-- Gold Bamboo Bangle Card -->
-    <div class="prod-card group bg-white border border-hairline overflow-hidden flex flex-col justify-between">
-      <div class="prod-img-wrap relative aspect-square bg-cream">
-        <img src="WhatsApp Image 2026-08-31 at 11.46.25 PM.jpeg" 
-             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600&auto=format&fit=crop'" 
-             alt="Gold Bamboo Bangle" 
-             class="w-full h-full object-cover">
-        <button onclick="addToCart('gold-bamboo-bangle')" 
-                class="quickadd absolute bottom-4 left-4 right-4 btn-gold py-3 text-[11px] tracking-widest2 uppercase text-center font-medium">
-          Add to Bag
-        </button>
-      </div>
-      
-      <div class="p-5 text-center flex flex-col flex-1 justify-between">
-        <div>
-          <span class="text-[10px] tracking-widest2 uppercase text-gold">Bangles</span>
-          <h3 class="font-display text-2xl mt-1 text-charcoal">Gold Bamboo Bangle</h3>
-        </div>
-        <div class="mt-4">
-          <p class="font-body text-base font-semibold text-charcoal mb-3">PKR 800</p>
-          <button onclick="addToCart('gold-bamboo-bangle')" 
-                  class="w-full sm:hidden btn-gold py-3 text-[11px] tracking-widest2 uppercase font-medium">
-            Add to Bag
-          </button>
-        </div>
-      </div>
-
-    <!-- ABC Necklace Card -->
-    <div class="prod-card group bg-white border border-hairline overflow-hidden flex flex-col justify-between">
-      <div class="prod-img-wrap relative aspect-square bg-cream">
-        <img src="images/abc-necklace.webp" alt="ABC Necklace" class="w-full h-full object-cover">
-        <button onclick="addToCart('abc-necklace')" class="quickadd absolute bottom-4 left-4 right-4 btn-gold py-3 text-[11px] tracking-widest2 uppercase text-center font-medium">Add to Bag</button>
-      </div>
-      <div class="p-5 text-center flex flex-col flex-1 justify-between">
-        <div><span class="text-[10px] tracking-widest2 uppercase text-gold">Necklaces</span><h3 class="font-display text-2xl mt-1 text-charcoal">ABC Necklace</h3></div>
-        <div class="mt-4"><p class="font-body text-base font-semibold text-charcoal mb-3">PKR 900</p>
-          <button onclick="addToCart('abc-necklace')" class="w-full sm:hidden btn-gold py-3 text-[11px] tracking-widest2 uppercase font-medium">Add to Bag</button>
-        </div>
-      </div>
-    </div>
-
-    </div>
+  <div class="max-w-3xl mx-auto mb-10 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-3">
+    <label class="sr-only" for="product-search">Search products</label>
+    <input id="product-search" type="search" placeholder="Search jewelry..." class="w-full bg-white border border-hairline px-4 py-3 text-sm focus:outline-none focus:border-gold">
+    <label class="sr-only" for="category-filter">Filter by category</label>
+    <select id="category-filter" class="bg-white border border-hairline px-4 py-3 text-sm focus:outline-none focus:border-gold">
+      <option value="all">All categories</option>
+      <option value="necklaces">Necklaces</option>
+      <option value="bangles">Bangles</option>
+      <option value="bracelets">Bracelets</option>
+      <option value="earrings">Earrings</option>
+      <option value="rings">Rings</option>
+      <option value="anklets">Anklets</option>
+      <option value="watches">Watches</option>
+    </select>
+    <label class="sr-only" for="product-sort">Sort products</label>
+    <select id="product-sort" class="bg-white border border-hairline px-4 py-3 text-sm focus:outline-none focus:border-gold">
+      <option value="featured">Featured</option>
+      <option value="price-asc">Price: Low to high</option>
+      <option value="price-desc">Price: High to low</option>
+      <option value="name">Name: A to Z</option>
+    </select>
   </div>
+  <p id="catalog-status" class="text-center text-sm text-charcoal/50 mb-6" aria-live="polite"></p>
+  <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"></div>
 </section>
 
 <!-- ============ ABOUT ============ -->
@@ -332,19 +312,19 @@
     <p class="text-[13px] tracking-widest2 uppercase text-cream/50 mb-8">Timeless Elegance, Modern Charm</p>
 
     <div class="flex items-center gap-7 mb-10">
-      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-gold transition">
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-gold transition">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4">
           <rect x="3" y="3" width="18" height="18" rx="5"/>
           <circle cx="12" cy="12" r="4"/>
           <circle cx="17.2" cy="6.8" r="1"/>
         </svg>
       </a>
-      <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok" class="hover:text-gold transition">
+      <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="hover:text-gold transition">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
           <path d="M16.5 3c.4 2.2 1.8 3.6 4 3.9v2.6c-1.4 0-2.7-.4-3.9-1.2v6.4c0 3.2-2.6 5.7-5.8 5.6-3.1-.1-5.5-2.7-5.4-5.8.1-3 2.7-5.4 5.7-5.3v2.7c-1.5-.2-2.9.9-3 2.4-.1 1.6 1.1 2.9 2.6 3 1.5.1 2.9-1.1 2.9-2.7V3h2.9Z"/>
         </svg>
       </a>
-      <a href="#" aria-label="WhatsApp" class="hover:text-gold transition">
+      <a href="https://wa.me/923343116775" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="hover:text-gold transition">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
           <path d="M12.04 2c-5.5 0-10 4.5-10 10 0 1.77.46 3.44 1.27 4.9L2 22l5.25-1.28A9.95 9.95 0 0 0 12.04 22c5.5 0 10-4.5 10-10s-4.5-10-10-10Zm5.87 14.2c-.25.7-1.4 1.34-1.94 1.4-.5.06-1.14.09-1.83-.11-.42-.13-.96-.31-1.66-.6-2.92-1.26-4.82-4.2-4.97-4.4-.15-.2-1.19-1.58-1.19-3.02s.76-2.15 1.03-2.44c.27-.29.6-.36.8-.36h.57c.18 0 .43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.63.18.31.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.23.57.35.08.13.08.72-.17 1.42Z"/>
         </svg>
@@ -449,7 +429,111 @@ const PRODUCTS = [
 ];
 
 // ---- STATE ----
-let cart = []; // { id, name, price, qty }
+let cart = loadCart(); // { id, name, price, qty }
+
+// ---- CART PERSISTENCE ----
+const CART_STORAGE_KEY = 'ziva-jewels-cart-v1';
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+    if (!Array.isArray(saved)) return [];
+    return saved.map(savedItem => {
+      const product = PRODUCTS.find(p => p.id === savedItem.id);
+      const qty = Number.parseInt(savedItem.qty, 10);
+      return product && Number.isInteger(qty) && qty > 0
+        ? { id: product.id, name: product.name, price: product.price, qty: Math.min(qty, 99) }
+        : null;
+    }).filter(Boolean);
+  } catch (error) {
+    console.warn('Could not restore the saved cart.', error);
+    return [];
+  }
+}
+function saveCart() {
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  } catch (error) {
+    console.warn('Could not save the cart in this browser.', error);
+  }
+}
+
+// ---- CATALOG SEARCH / FILTER / SORT ----
+const productGrid = document.getElementById('product-grid');
+const productSearch = document.getElementById('product-search');
+const categoryFilter = document.getElementById('category-filter');
+const productSort = document.getElementById('product-sort');
+const catalogStatus = document.getElementById('catalog-status');
+
+function createProductCard(product) {
+  const card = document.createElement('article');
+  card.className = 'prod-card group bg-white border border-hairline overflow-hidden flex flex-col justify-between';
+  const imageWrap = document.createElement('div');
+  imageWrap.className = 'prod-img-wrap relative aspect-square bg-cream';
+  const image = document.createElement('img');
+  image.src = product.image;
+  image.alt = product.name;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  image.className = 'w-full h-full object-cover';
+  image.onerror = () => {
+    image.onerror = null;
+    image.src = 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600&auto=format&fit=crop';
+  };
+  const addButton = document.createElement('button');
+  addButton.type = 'button';
+  addButton.className = 'quickadd absolute bottom-4 left-4 right-4 btn-gold py-3 text-[11px] tracking-widest2 uppercase text-center font-medium';
+  addButton.textContent = 'Add to Bag';
+  addButton.addEventListener('click', () => addToCart(product.id));
+  imageWrap.append(image, addButton);
+
+  const details = document.createElement('div');
+  details.className = 'p-5 text-center flex flex-col flex-1 justify-between';
+  const info = document.createElement('div');
+  const category = document.createElement('span');
+  category.className = 'text-[10px] tracking-widest2 uppercase text-gold';
+  category.textContent = product.category;
+  const name = document.createElement('h3');
+  name.className = 'font-display text-2xl mt-1 text-charcoal';
+  name.textContent = product.name;
+  info.append(category, name);
+
+  const priceArea = document.createElement('div');
+  priceArea.className = 'mt-4';
+  const price = document.createElement('p');
+  price.className = 'font-body text-base font-semibold text-charcoal mb-3';
+  price.textContent = formatPKR(product.price);
+  const mobileAdd = document.createElement('button');
+  mobileAdd.type = 'button';
+  mobileAdd.className = 'w-full sm:hidden btn-gold py-3 text-[11px] tracking-widest2 uppercase font-medium';
+  mobileAdd.textContent = 'Add to Bag';
+  mobileAdd.addEventListener('click', () => addToCart(product.id));
+  priceArea.append(price, mobileAdd);
+  details.append(info, priceArea);
+  card.append(imageWrap, details);
+  return card;
+}
+
+function renderProducts() {
+  if (!productGrid) return;
+  const query = (productSearch?.value || '').trim().toLowerCase();
+  const category = categoryFilter?.value || 'all';
+  const sort = productSort?.value || 'featured';
+  let visible = PRODUCTS.filter(product => {
+    const matchesQuery = product.name.toLowerCase().includes(query) || product.category.toLowerCase().includes(query);
+    return matchesQuery && (category === 'all' || product.category === category);
+  });
+  if (sort === 'price-asc') visible.sort((a, b) => a.price - b.price);
+  if (sort === 'price-desc') visible.sort((a, b) => b.price - a.price);
+  if (sort === 'name') visible.sort((a, b) => a.name.localeCompare(b.name));
+  productGrid.replaceChildren(...visible.map(createProductCard));
+  catalogStatus.textContent = visible.length
+    ? visible.length + (visible.length === 1 ? ' piece' : ' pieces') + ' available'
+    : 'No products found. Try another search or category.';
+}
+[productSearch, categoryFilter, productSort].forEach(control => {
+  control?.addEventListener('input', renderProducts);
+  control?.addEventListener('change', renderProducts);
+});
 
 // ---- DOM REFS ----
 const cartDrawer    = document.getElementById('cart-drawer');
@@ -489,6 +573,7 @@ function addToCart(id) {
   } else {
     cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
   }
+  saveCart();
   renderCart();
   showToast(product.name + ' added to bag');
   openCart();
@@ -501,11 +586,13 @@ function updateQty(id, delta) {
   if (item.qty <= 0) {
     cart = cart.filter(i => i.id !== id);
   }
+  saveCart();
   renderCart();
 }
 
 function removeItem(id) {
   cart = cart.filter(i => i.id !== id);
+  saveCart();
   renderCart();
 }
 
@@ -517,6 +604,8 @@ function cartTotals() {
 
 function renderCart() {
   const { subtotal, itemCount } = cartTotals();
+
+  saveCart();
 
   // count badge
   if (itemCount > 0) {
@@ -645,6 +734,7 @@ window.addEventListener('scroll', () => {
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // ---- INIT ----
+renderProducts();
 renderCart();
 </script>
 
