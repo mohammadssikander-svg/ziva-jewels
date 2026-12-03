@@ -41,12 +41,16 @@
   html { scroll-behavior: smooth; }
   body { background:#FAF9F6; }
   :focus-visible { outline:2px solid #B08D3B; outline-offset:3px; }
-  .site-logo { width:72px; height:66px; object-fit:contain; mix-blend-mode:multiply; }
-  .footer-logo { width:104px; height:90px; object-fit:contain; background:#fbfbf7; border-radius:2px; padding:4px; }
-  .prod-card { border-radius:3px; box-shadow:0 3px 18px rgba(25,25,20,.035); transition:transform .35s ease, box-shadow .35s ease; }
-  .prod-card:hover { transform:translateY(-5px); box-shadow:0 16px 34px rgba(25,25,20,.09); }
+  .site-logo { width:78px; height:68px; object-fit:contain; mix-blend-mode:multiply; }
+  .footer-logo { width:118px; height:102px; object-fit:contain; background:#fbfbf7; border-radius:8px; padding:5px; }
+  .prod-card { border-radius:14px; box-shadow:0 5px 22px rgba(25,25,20,.045); transition:transform .35s ease, box-shadow .35s ease; }
+  .prod-card:hover { transform:translateY(-6px); box-shadow:0 18px 42px rgba(25,25,20,.11); }
   .prod-img-wrap { background:#f1eee8; }
-  .cart-product-image { width:88px; height:104px; object-fit:cover; flex-shrink:0; background:#f0ede7; }
+  .cart-product-image { width:96px; height:112px; object-fit:cover; flex-shrink:0; background:#f0ede7; border-radius:10px; }
+  .luxury-panel { background:rgba(250,249,246,.94); border:1px solid rgba(228,218,203,.8); box-shadow:0 18px 60px rgba(20,20,16,.08); }
+  .section-kicker { letter-spacing:.28em; text-transform:uppercase; font-size:10px; color:#B08D3B; }
+  button, a { -webkit-tap-highlight-color:transparent; }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
   @media (max-width:640px) { .quickadd { opacity:1; transform:none; } .site-logo { width:62px; height:58px; } }
 
   ::selection { background: #E8C39E; color:#1A1A1A; }
@@ -165,7 +169,8 @@
        alt="Fine gold jewelry laid on marble" class="absolute inset-0 w-full h-full object-cover">
   <div class="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-charcoal/35 to-charcoal/60"></div>
 
-  <div class="relative z-10 text-center px-6 fade-up">
+  <div class="relative z-10 text-center px-6 fade-up luxury-panel rounded-2xl py-10 md:py-14 max-w-3xl mx-5 md:mx-0">
+    <img src="images/ziva-logo.svg" alt="Ziva Jewels" class="w-24 h-20 object-contain mx-auto mb-3">
     <p class="tracking-widest2 uppercase text-rosegold text-xs md:text-sm mb-5">The Ziva Signature Edit</p>
     <h1 class="font-display text-5xl sm:text-6xl md:text-7xl text-cream leading-[1.08] mb-6">
       Timeless Elegance,<br class="hidden sm:block"> <span class="italic">Modern</span> Charm
@@ -183,6 +188,7 @@
 <section id="collections" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
   <div class="text-center mb-16">
     <div class="divider mb-5"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+    <p class="section-kicker mb-3">Curated for you</p>
     <h2 class="font-display text-4xl md:text-5xl">Shop by Category</h2>
     <p class="text-charcoal/60 mt-3 text-sm">Seven expressions of everyday luxury</p>
   </div>
@@ -258,6 +264,7 @@
 <section id="catalog" class="max-w-7xl mx-auto px-6 md:px-10 py-12">
   <div class="text-center mb-16">
     <div class="divider mb-5"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+    <p class="section-kicker mb-3">The collection</p>
     <h2 class="font-display text-4xl md:text-5xl">Our Catalog</h2>
     <p class="text-charcoal/60 mt-3 text-sm">Handpicked fine pieces designed for everyday elegance</p>
   </div>
@@ -423,7 +430,7 @@ const PRODUCTS = [
     name: "Gold Bamboo Bangle",
     category: "bangles",
     price: 800,
-    image: "WhatsApp Image 2026-08-31 at 11.46.25 PM.jpeg"
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=900&auto=format&fit=crop"
   },
   {
     id: "abc-necklace",
@@ -481,6 +488,7 @@ function createProductCard(product) {
   image.loading = 'lazy';
   image.decoding = 'async';
   image.className = 'w-full h-full object-cover';
+  image.referrerPolicy = 'no-referrer';
   image.onerror = () => {
     image.onerror = null;
     image.src = 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600&auto=format&fit=crop';
@@ -636,6 +644,8 @@ function renderCart() {
   cartItemsEl.querySelectorAll('.cart-line').forEach(el => el.remove());
 
   cart.forEach(item => {
+    const product = PRODUCTS.find(p => p.id === item.id);
+    item.image = item.image || (product && product.image) || 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop';
     const line = document.createElement('div');
     line.className = 'cart-line py-4 flex items-start gap-4';
     line.innerHTML = `
