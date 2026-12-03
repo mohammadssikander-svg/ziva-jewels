@@ -365,6 +365,7 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
       <button id="auth-reset-btn" type="button" class="underline text-charcoal/60">Forgot password?</button>
     </div>
     <section id="account-orders" class="hidden mt-6 border-t border-hairline pt-5"><h3 class="font-display text-2xl mb-3">My Orders</h3><p id="orders-loading" class="text-xs text-charcoal/60"></p><div id="orders-list" class="space-y-3 max-h-64 overflow-y-auto"></div></section>
+    <section id="admin-orders" class="hidden mt-6 border-t border-hairline pt-5"><h3 class="font-display text-2xl mb-3">Store Orders</h3><p id="admin-orders-message" class="text-xs text-charcoal/60 mb-3"></p><div id="admin-orders-list" class="space-y-3 max-h-80 overflow-y-auto"></div></section>
     <button id="auth-logout-btn" type="button" class="hidden w-full border border-hairline py-3 mt-5 text-xs uppercase tracking-widest">Sign out</button>
   </section>
 </div>
@@ -849,6 +850,33 @@ renderCart();
   const ordersSection = document.getElementById("account-orders");
   const ordersLoading = document.getElementById("orders-loading");
   const ordersList = document.getElementById("orders-list");
+  const adminSection = document.getElementById("admin-orders");
+  const adminList = document.getElementById("admin-orders-list");
+  const adminMessage = document.getElementById("admin-orders-message");
+  const statusLabels = {awaiting_confirmation:"Awaiting confirmation",confirmed:"Confirmed",processing:"Processing",dispatched:"Dispatched",delivered:"Delivered",cancelled:"Cancelled"};
+  async function loadAdminOrders() {
+    adminList.replaceChildren();
+    adminMessage.textContent = "Loading store orders…";
+    const { data, error } = await client.from("ziva_orders").select("id,order_number,customer_name,customer_phone,delivery_address,city,items,total,status,created_at").order("created_at",{ascending:false}).limit(100);
+    if (error) { adminMessage.textContent = "Unable to load orders."; return; }
+    adminMessage.textContent = data.length ? data.length + " recent orders" : "No orders received yet.";
+    data.forEach(order => {
+      const card=document.createElement("article"); card.className="border border-hairline p-3 text-xs";
+      const heading=document.createElement("div"); heading.className="flex justify-between gap-2 font-semibold";
+      const number=document.createElement("span"); number.textContent=order.order_number;
+      const total=document.createElement("span"); total.textContent="PKR "+Number(order.total).toLocaleString("en-PK");
+      heading.append(number,total);
+      const customer=document.createElement("p"); customer.className="mt-2"; customer.textContent=order.customer_name+" · "+order.customer_phone;
+      const address=document.createElement("p"); address.className="text-charcoal/60"; address.textContent=order.delivery_address+", "+order.city;
+      const products=document.createElement("p"); products.className="mt-2"; products.textContent=(Array.isArray(order.items)?order.items:[]).map(item=>item.name+" × "+item.quantity).join(", ");
+      const controls=document.createElement("div"); controls.className="flex gap-2 mt-3";
+      const select=document.createElement("select"); select.className="flex-1 min-w-0 border border-hairline bg-white p-2";
+      Object.entries(statusLabels).forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;option.selected=order.status===value;select.append(option);});
+      select.addEventListener("change",async()=>{select.disabled=true;const {error:updateError}=await client.from("ziva_orders").update({status:select.value,updated_at:new Date().toISOString()}).eq("id",order.id);select.disabled=false;if(updateError){say("Status update failed: "+updateError.message,true);select.value=order.status;}else{order.status=select.value;say("Order status updated.");}});
+      const whatsapp=document.createElement("a"); whatsapp.className="underline self-center"; whatsapp.textContent="WhatsApp"; whatsapp.href="https://wa.me/"+order.customer_phone.replace(/\\D/g,""); whatsapp.target="_blank"; whatsapp.rel="noopener noreferrer";
+      controls.append(select,whatsapp); card.append(heading,customer,address,products,controls); adminList.append(card);
+    });
+  }
   async function loadAccountOrders() {
     if (!currentUser) return;
     ordersSection.classList.remove("hidden");
@@ -871,6 +899,8 @@ renderCart();
       const date = document.createElement("p"); date.className = "text-charcoal/40 mt-1"; date.textContent = new Date(order.created_at).toLocaleDateString();
       card.append(head,products,total,date); ordersList.appendChild(card);
     });
+    const {data:adminMembership}=await client.from("ziva_admin_users").select("user_id").eq("user_id",currentUser.id).maybeSingle();
+    if(adminMembership){adminSection.classList.remove("hidden");await loadAdminOrders();}else{adminSection.classList.add("hidden");}
   }
 
   function say(text, isError = false) {
@@ -886,6 +916,7 @@ renderCart();
     actions.classList.remove("hidden");
     logoutBtn.classList.add("hidden");
     ordersSection?.classList.add("hidden");
+    adminSection?.classList.add("hidden");
     form.classList.remove("hidden");
     if (mode === "reset-password") {
       title.textContent = "Set a new password";
@@ -999,6 +1030,7 @@ renderCart();
     else {
       currentUser = null;
       ordersSection?.classList.add("hidden");
+      adminSection?.classList.add("hidden");
       setMode("login");
       say("You have signed out.");
     }
