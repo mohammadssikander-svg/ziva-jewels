@@ -805,7 +805,17 @@ renderCart();
     actions.classList.remove("hidden");
     logoutBtn.classList.add("hidden");
     form.classList.remove("hidden");
-    if (mode === "signup") {
+    if (mode === "reset-password") {
+      title.textContent = "Set a new password";
+      description.textContent = "Choose a new password for your Ziva Jewels account.";
+      submit.textContent = "Update password";
+      switchBtn.classList.add("hidden");
+      resetBtn.classList.add("hidden");
+      passwordInput.autocomplete = "new-password";
+      passwordInput.placeholder = "New password (at least 8 characters)";
+    } else if (mode === "signup") {
+      switchBtn.classList.remove("hidden");
+      passwordInput.placeholder = "At least 8 characters";
       title.textContent = "Create your account";
       description.textContent = "Join Ziva Jewels for a more convenient shopping experience.";
       submit.textContent = "Create account";
@@ -813,6 +823,8 @@ renderCart();
       resetBtn.classList.add("hidden");
       passwordInput.autocomplete = "new-password";
     } else {
+      switchBtn.classList.remove("hidden");
+      passwordInput.placeholder = "At least 8 characters";
       title.textContent = "Welcome back";
       description.textContent = "Sign in to your Ziva Jewels account.";
       submit.textContent = "Sign in";
@@ -865,7 +877,13 @@ renderCart();
     const email = emailInput.value.trim();
     const password = passwordInput.value;
     try {
-      if (mode === "signup") {
+      if (mode === "reset-password") {
+        const { error } = await client.auth.updateUser({ password });
+        if (error) throw error;
+        say("Your password has been updated. You are signed in.");
+        window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
+        setTimeout(() => close(), 1200);
+      } else if (mode === "signup") {
         const fullName = nameInput.value.trim();
         if (!fullName) return say("Please enter your name.", true);
         const { data, error } = await client.auth.signUp({
@@ -888,7 +906,7 @@ renderCart();
       say(error.message || "Something went wrong. Please try again.", true);
     } finally {
       submit.disabled = false;
-      submit.textContent = mode === "signup" ? "Create account" : "Sign in";
+      submit.textContent = mode === "signup" ? "Create account" : mode === "reset-password" ? "Update password" : "Sign in";
     }
   });
 
@@ -912,6 +930,12 @@ renderCart();
     currentUser = data.session?.user || null;
     accountBtn?.setAttribute("aria-label", currentUser ? "Account signed in" : "Customer account");
     accountBtn?.setAttribute("title", currentUser ? "Signed in: " + currentUser.email : "Sign in or create account");
+    const hashParams = new URLSearchParams(window.location.hash.slice(1));
+    if (hashParams.get("type") === "recovery" && data.session) {
+      open();
+      setMode("reset-password");
+      say("Enter your new password below.");
+    }
   });
 })();
 </script>
