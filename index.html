@@ -445,29 +445,15 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
 const WHATSAPP_NUMBER = "923343116775";
 
 // ---- PRODUCT DATA ----
-const PRODUCTS = [
-  {
-    id: "gold-bamboo-bangle",
-    name: "Gold Bamboo Bangle",
-    category: "bangles",
-    price: 800,
-    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=900&auto=format&fit=crop"
-  },
-  {
-    id: "abc-necklace",
-    name: "ABC Necklace",
-    category: "necklaces",
-    price: 900,
-    image: "images/abc-necklace.webp"
-  }
-];
+let PRODUCTS = [];
+let catalogueReady = false;
 
 // ---- CART PERSISTENCE ----
 const CART_STORAGE_KEY = 'ziva-jewels-cart-v2';
 const LEGACY_CART_STORAGE_KEY = 'ziva-jewels-cart-v1';
 
 // ---- STATE ----
-let cart = loadCart(); // { id, name, price, image, qty }
+let cart = []; // { id, name, price, image, qty }
 function loadCart() {
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY) ?? localStorage.getItem(LEGACY_CART_STORAGE_KEY) ?? '[]';
@@ -476,8 +462,8 @@ function loadCart() {
     return saved.map(savedItem => {
       const product = PRODUCTS.find(p => p.id === savedItem.id);
       const qty = Number.parseInt(savedItem.qty, 10);
-      return product && Number.isInteger(qty) && qty > 0
-        ? { id: product.id, name: product.name, price: product.price, image: product.image, qty: Math.min(qty, 99) }
+      return product && product.stock > 0 && Number.isInteger(qty) && qty > 0
+        ? { id: product.id, name: product.name, price: product.price, image: product.image, qty: Math.min(qty, 99, product.stock) }
         : null;
     }).filter(Boolean);
   } catch (error) {
@@ -519,7 +505,7 @@ function createProductCard(product) {
   const addButton = document.createElement('button');
   addButton.type = 'button';
   addButton.className = 'quickadd absolute bottom-4 left-4 right-4 btn-gold py-3 text-[11px] tracking-widest2 uppercase text-center font-medium';
-  addButton.textContent = 'Add to Bag';
+  addButton.textContent = product.stock > 0 ? "Add to Bag" : "Sold out"; addButton.disabled = product.stock <= 0;
   addButton.addEventListener('click', () => addToCart(product.id));
   imageWrap.append(image, addButton);
 
@@ -532,17 +518,17 @@ function createProductCard(product) {
   const name = document.createElement('h3');
   name.className = 'font-display text-2xl mt-1 text-charcoal';
   name.textContent = product.name;
-  info.append(category, name);
+  info.append(category, name); if(product.description){const d=document.createElement("p");d.className="text-xs text-charcoal/60 mt-2";d.textContent=product.description;info.append(d);} if(product.images?.length>1){const gallery=document.createElement("div");gallery.className="flex justify-center gap-1 mt-2";product.images.forEach((src,i)=>{const btn=document.createElement("button");btn.type="button";btn.textContent=String(i+1);btn.className="border border-hairline px-2 py-1 text-xs";btn.setAttribute("aria-label","View photo "+(i+1));btn.onclick=()=>{image.src=src;};gallery.append(btn);});info.append(gallery);}
 
   const priceArea = document.createElement('div');
   priceArea.className = 'mt-4';
   const price = document.createElement('p');
   price.className = 'font-body text-base font-semibold text-charcoal mb-3';
-  price.textContent = formatPKR(product.price);
+  price.textContent = formatPKR(product.price); if(product.regular_price>product.price){const old=document.createElement("s");old.className="text-xs text-charcoal/50 ml-2";old.textContent=formatPKR(product.regular_price);price.append(old);}
   const mobileAdd = document.createElement('button');
   mobileAdd.type = 'button';
   mobileAdd.className = 'w-full sm:hidden btn-gold py-3 text-[11px] tracking-widest2 uppercase font-medium';
-  mobileAdd.textContent = 'Add to Bag';
+  mobileAdd.textContent = product.stock > 0 ? "Add to Bag" : "Sold out"; mobileAdd.disabled = product.stock <= 0;
   mobileAdd.addEventListener('click', () => addToCart(product.id));
   priceArea.append(price, mobileAdd);
   details.append(info, priceArea);
@@ -603,10 +589,10 @@ function showToast(msg) {
 // ---- CART LOGIC ----
 function addToCart(id) {
   const product = PRODUCTS.find(p => p.id === id);
-  if (!product) return;
+  if (!product || product.stock <= 0) { showToast("This item is sold out"); return; }
   const existing = cart.find(item => item.id === id);
   if (existing) {
-    if (existing.qty >= 99) { showToast('Maximum quantity is 99'); return; }
+    if (existing.qty >= Math.min(99, product.stock)) { showToast('Maximum quantity is 99'); return; }
     existing.qty += 1;
   } else {
     cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, qty: 1 });
@@ -620,7 +606,8 @@ function addToCart(id) {
 function updateQty(id, delta) {
   const item = cart.find(i => i.id === id);
   if (!item) return;
-  item.qty = Math.min(99, item.qty + delta);
+  const stock = PRODUCTS.find(p => p.id === id)?.stock || 0;
+  item.qty = Math.min(99, stock, item.qty + delta);
   if (item.qty <= 0) {
     cart = cart.filter(i => i.id !== id);
   }
@@ -671,19 +658,20 @@ function renderCart() {
     item.image = (product && product.image) || item.image || 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop';
     const line = document.createElement('div');
     line.className = 'cart-line py-4 flex items-start gap-4';
+    const escapeHtml = v => String(v).replace(/[&<>"\x27]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\x27":"&#39;"}[c]));
     line.innerHTML = `
-      <img class="cart-product-image" src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop'">
+      <img class="cart-product-image" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=300&auto=format&fit=crop'">
       <div class="flex-1 min-w-0">
-        <p class="font-display text-lg leading-snug">${item.name}</p>
+        <p class="font-display text-lg leading-snug">${escapeHtml(item.name)}</p>
         <p class="text-xs text-charcoal/50 mb-2">${formatPKR(item.price)} each</p>
         <div class="flex items-center gap-3">
-          <button class="qty-minus w-7 h-7 border border-hairline flex items-center justify-center text-sm hover:border-gold" data-id="${item.id}">−</button>
+          <button class="qty-minus w-7 h-7 border border-hairline flex items-center justify-center text-sm hover:border-gold" data-id="${escapeHtml(item.id)}">−</button>
           <span class="text-sm w-4 text-center">${item.qty}</span>
-          <button class="qty-plus w-7 h-7 border border-hairline flex items-center justify-center text-sm hover:border-gold" data-id="${item.id}">+</button>
+          <button class="qty-plus w-7 h-7 border border-hairline flex items-center justify-center text-sm hover:border-gold" data-id="${escapeHtml(item.id)}">+</button>
         </div>
       </div>
       <div class="flex flex-col items-end justify-between h-full">
-        <button class="remove-item text-charcoal/40 hover:text-rose transition" data-id="${item.id}" aria-label="Remove item">
+        <button class="remove-item text-charcoal/40 hover:text-rose transition" data-id="${escapeHtml(item.id)}" aria-label="Remove item">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
         <span class="text-sm font-medium mt-4">${formatPKR(item.price * item.qty)}</span>
@@ -743,6 +731,7 @@ document.querySelectorAll('.category-nav').forEach(link => {
 
 // ---- WHATSAPP CHECKOUT ----
 document.getElementById('whatsapp-checkout-btn').addEventListener('click', async () => {
+  if(!catalogueReady){showToast('Please wait for the catalogue to load');return;}
   const name = document.getElementById('cust-name').value.trim();
   const phone = document.getElementById('cust-phone').value.trim();
   const address = document.getElementById('cust-address').value.trim();
@@ -813,8 +802,8 @@ window.addEventListener('scroll', () => {
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // ---- INIT ----
-renderProducts();
-renderCart();
+productGrid.replaceChildren(); catalogStatus.textContent="Loading collection…";
+async function loadCatalogue(client){try{const rows=[];for(let offset=0;;offset+=500){const {data,error}=await client.from("ziva_products").select("id,name,category,price,regular_price,description,stock,image,images").eq("active",true).order("created_at").order("id").range(offset,offset+499);if(error)throw error;rows.push(...data);if(data.length<500)break;}PRODUCTS=rows.map(p=>({...p,price:Number(p.price),regular_price:Number(p.regular_price)}));cart=loadCart();catalogueReady=true;renderProducts();renderCart();}catch(e){console.error(e);catalogStatus.textContent="Unable to load collection. Please refresh.";}}
 </script>
 
 
@@ -828,6 +817,7 @@ renderCart();
     return;
   }
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  loadCatalogue(client);
   const overlay = document.getElementById("auth-overlay");
   const form = document.getElementById("auth-form");
   const title = document.getElementById("auth-title");
