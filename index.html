@@ -91,12 +91,39 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade-up{animation:none}}
 </style>
+<style>
+[hidden]{display:none!important}
+html{scroll-padding-top:136px}
+#sale{display:block;background:linear-gradient(95deg,#820e20,#bc1828,#820e20);color:white;text-align:center;line-height:34px;font-size:clamp(11px,2.5vw,13px);font-weight:600;letter-spacing:.14em}
+@keyframes glow{50%{opacity:.72;text-shadow:0 0 10px #ffc98d}}
+@media(prefers-reduced-motion:no-preference){#sale span{animation:glow 1.6s ease-in-out 3}}
+#navbar>div:first-of-type{height:96px}
+#mobile-menu{max-height:calc(100dvh - 118px);overflow:auto}
+#tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
+#tiles a{width:178px}
+#tiles img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:50%;margin-bottom:12px;box-shadow:0 0 0 4px var(--zi),0 0 0 5px var(--zb)}
+#tiles a:hover img{box-shadow:0 0 0 5px var(--zb)}
+#cart-drawer{height:100dvh;overflow:auto}
+#cart-drawer>*{flex-shrink:0}
+#cart-items{flex:auto;overflow:visible}
+#auth-overlay>section{max-height:90dvh;overflow:auto}
+#product{max-width:1120px;margin:auto;padding:135px 6% 70px}
+#product img{aspect-ratio:1;width:100%;object-fit:contain;background:white}
+#product button{padding:14px;border:1px solid var(--zg)}
+#product button:disabled{opacity:.5}
+#product .thumb{padding:2px;width:62px;border-color:var(--zl)}
+#product .thumb[aria-pressed=true]{border-color:var(--zb)}
+.prod-card{cursor:pointer;overflow-wrap:anywhere}
+@media(max-width:1023px){#navbar>div:first-of-type{height:82px} #home{padding-top:100px}#tiles a{width:min(38vw,150px)}}
+@media(max-width:480px){#cart-items{padding:12px}.cart-product-image{width:68px;height:78px}#cart-footer input{font-size:16px}}
+</style>
 </head>
 
 <body class="font-body text-charcoal antialiased">
 
 <!-- ============ NAVBAR ============ -->
 <header id="navbar" class="fixed top-0 left-0 right-0 z-40 bg-cream/90 backdrop-blur-md border-b border-hairline transition-all">
+  <a id="sale" href="./#catalog" hidden><span></span></a>
   <div class="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between h-20">
 
     <!-- mobile menu btn -->
@@ -107,18 +134,18 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
     </button>
 
     <!-- Brand -->
-    <a href="#home" class="mx-auto md:mx-0 text-center flex items-center justify-center" aria-label="Ziva Jewels home"><img src="images/ziva-logo.svg" alt="Ziva Jewels" class="site-logo"></a>
+    <a href="./#home" class="mx-auto md:mx-0 text-center flex items-center justify-center" aria-label="Ziva Jewels home"><img src="images/ziva-logo.svg" alt="Ziva Jewels" class="site-logo"></a>
 
     <!-- links -->
     <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[11px] uppercase" aria-label="Jewelry categories">
-      <a href="#catalog" class="nav-link category-nav" data-category="necklaces">Necklaces</a>
-      <a href="#catalog" class="nav-link category-nav" data-category="bracelets">Bracelets</a>
-      <a href="#catalog" class="nav-link category-nav" data-category="bangles">Bangles</a>
-      <a href="#catalog" class="nav-link category-nav" data-category="earrings">Earrings</a>
-      <a href="#catalog" class="nav-link category-nav" data-category="rings">Rings</a>
-      <a href="#catalog" class="nav-link category-nav" data-category="anklets">Anklets</a>
-      <a href="#catalog" class="nav-link category-nav" data-category="watches">Watches</a>
-      <a href="#about" class="nav-link">About</a>
+      <a href="?category=necklaces#catalog" class="nav-link category-nav" data-category="necklaces">Necklaces</a>
+      <a href="?category=bracelets#catalog" class="nav-link category-nav" data-category="bracelets">Bracelets</a>
+      <a href="?category=bangles#catalog" class="nav-link category-nav" data-category="bangles">Bangles</a>
+      <a href="?category=earrings#catalog" class="nav-link category-nav" data-category="earrings">Earrings</a>
+      <a href="?category=rings#catalog" class="nav-link category-nav" data-category="rings">Rings</a>
+      <a href="?category=anklets#catalog" class="nav-link category-nav" data-category="anklets">Anklets</a>
+      <a href="?category=watches#catalog" class="nav-link category-nav" data-category="watches">Watches</a>
+      <a href="./#about" class="nav-link">About</a>
     </nav>
 
 
@@ -141,18 +168,19 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
 
   <!-- mobile dropdown -->
   <div id="mobile-menu" class="hidden lg:hidden flex-col items-center gap-5 py-6 text-[12px] uppercase border-t border-hairline bg-cream" aria-label="Jewelry categories">
-    <a href="#catalog" class="nav-link category-nav" data-category="necklaces">Necklaces</a>
-    <a href="#catalog" class="nav-link category-nav" data-category="bracelets">Bracelets</a>
-    <a href="#catalog" class="nav-link category-nav" data-category="bangles">Bangles</a>
-    <a href="#catalog" class="nav-link category-nav" data-category="earrings">Earrings</a>
-    <a href="#catalog" class="nav-link category-nav" data-category="rings">Rings</a>
-    <a href="#catalog" class="nav-link category-nav" data-category="anklets">Anklets</a>
-    <a href="#catalog" class="nav-link category-nav" data-category="watches">Watches</a>
-    <a href="#about" class="nav-link">About Us</a>
+    <a href="?category=necklaces#catalog" class="nav-link category-nav" data-category="necklaces">Necklaces</a>
+    <a href="?category=bracelets#catalog" class="nav-link category-nav" data-category="bracelets">Bracelets</a>
+    <a href="?category=bangles#catalog" class="nav-link category-nav" data-category="bangles">Bangles</a>
+    <a href="?category=earrings#catalog" class="nav-link category-nav" data-category="earrings">Earrings</a>
+    <a href="?category=rings#catalog" class="nav-link category-nav" data-category="rings">Rings</a>
+    <a href="?category=anklets#catalog" class="nav-link category-nav" data-category="anklets">Anklets</a>
+    <a href="?category=watches#catalog" class="nav-link category-nav" data-category="watches">Watches</a>
+    <a href="./#about" class="nav-link">About Us</a>
   </div>
 </header>
 
 <!-- ============ HERO ============ -->
+<main id="product" hidden>Loading piece…</main>
 <section id="home" class="relative h-[92vh] min-h-[560px] w-full flex items-center justify-center overflow-hidden mt-0">
   <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1600&auto=format&fit=crop"
        onerror="this.onerror=null;this.src='https://picsum.photos/seed/zivahero/1600/1000'"
@@ -184,74 +212,8 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
     <div class="divider mb-5"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
     <p class="section-kicker mb-3">Curated for you</p>
     <h2 class="font-display text-4xl md:text-5xl">Shop by Category</h2>
-    <p class="text-charcoal/60 mt-3 text-sm">Seven expressions of everyday luxury</p>
-  </div>
-
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
-    <!-- Necklaces -->
-    <a href="#catalog" class="group flex flex-col items-center text-center">
-      <div class="ring-frame w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden mb-5 shadow-sm">
-        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=600&auto=format&fit=crop"
-             onerror="this.onerror=null;this.src='https://picsum.photos/seed/zivanecklace/500/500'"
-             alt="Necklaces collection" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-      </div>
-      <span class="font-display text-xl md:text-2xl">Necklaces</span>
-    </a>
-    <!-- Bracelets -->
-    <a href="#catalog" class="group flex flex-col items-center text-center">
-      <div class="ring-frame w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden mb-5 shadow-sm">
-        <img src="https://images.unsplash.com/photo-1611955167811-4711904bb9f8?q=80&w=600&auto=format&fit=crop"
-             onerror="this.onerror=null;this.src='https://picsum.photos/seed/zivabracelet/500/500'"
-             alt="Bracelets collection" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-      </div>
-      <span class="font-display text-xl md:text-2xl">Bracelets</span>
-    </a>
-    <!-- Bangles -->
-    <a href="#catalog" class="group flex flex-col items-center text-center">
-      <div class="ring-frame w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden mb-5 shadow-sm">
-        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600&auto=format&fit=crop"
-             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600&auto=format&fit=crop'"
-             alt="Bangles collection" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-      </div>
-      <span class="font-display text-xl md:text-2xl">Bangles</span>
-    </a>
-    <!-- Earrings -->
-    <a href="#catalog" class="group flex flex-col items-center text-center">
-      <div class="ring-frame w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden mb-5 shadow-sm">
-        <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=600&auto=format&fit=crop"
-             onerror="this.onerror=null;this.src='https://picsum.photos/seed/zivaearrings/500/500'"
-             alt="Earrings collection" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-      </div>
-      <span class="font-display text-xl md:text-2xl">Earrings</span>
-    </a>
-    <!-- Rings -->
-    <a href="#catalog" class="group flex flex-col items-center text-center">
-      <div class="ring-frame w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden mb-5 shadow-sm">
-        <img src="https://images.unsplash.com/photo-1616712134411-6b6ae89bc3ba?q=80&w=600&auto=format&fit=crop"
-             onerror="this.onerror=null;this.src='https://picsum.photos/seed/zivarings/500/500'"
-             alt="Rings collection" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-      </div>
-      <span class="font-display text-xl md:text-2xl">Rings</span>
-    </a>
-    <!-- Anklets -->
-    <a href="#catalog" class="group flex flex-col items-center text-center">
-      <div class="ring-frame w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden mb-5 shadow-sm">
-        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=600&auto=format&fit=crop"
-             onerror="this.onerror=null;this.src='https://picsum.photos/seed/zivaanklets/500/500'"
-             alt="Anklets collection" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-      </div>
-      <span class="font-display text-xl md:text-2xl">Anklets</span>
-    </a>
-    <!-- Watches -->
-    <a href="#catalog" class="group flex flex-col items-center text-center col-span-2 md:col-span-2 md:col-start-2">
-      <div class="ring-frame w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden mb-5 shadow-sm">
-        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=600&auto=format&fit=crop"
-             onerror="this.onerror=null;this.src='https://picsum.photos/seed/zivawatches/500/500'"
-             alt="Watches collection" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-      </div>
-      <span class="font-display text-xl md:text-2xl">Watches</span>
-    </a>
-  </div>
+    <p class="text-charcoal/60 mt-3 text-sm">Explore the collection</p></div>
+<div id="tiles"></div>
 </section>
 
 <!-- ============ CATALOG / PRODUCTS SECTION ============ -->
@@ -306,7 +268,7 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
 <!-- ============ FOOTER ============ -->
 <footer class="bg-charcoal text-cream/80 pt-16 pb-8 px-6 md:px-10">
   <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
-    <a href="#home" class="mb-3" aria-label="Ziva Jewels home"><img src="images/ziva-logo.svg" alt="Ziva Jewels" class="footer-logo"></a>
+    <a href="./#home" class="mb-3" aria-label="Ziva Jewels home"><img src="images/ziva-logo.svg" alt="Ziva Jewels" class="footer-logo"></a>
     <p class="text-[13px] tracking-widest2 uppercase text-cream/50 mb-8">Timeless Elegance, Modern Charm</p>
 
     <div class="flex items-center gap-7 mb-10">
@@ -412,6 +374,7 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
       <span id="cart-total">PKR 0</span>
     </div>
 
+    <p class="text-sm mb-4" id="checkout-mode">Guest checkout · <button class="underline" id="track">Sign in or register to track orders</button></p>
     <div class="space-y-3 mb-5">
       <input id="cust-name" type="text" placeholder="Full Name" class="w-full bg-white border border-hairline px-4 py-3 text-sm focus:outline-none focus:border-gold placeholder:text-charcoal/40">
       <input id="cust-phone" type="tel" autocomplete="tel" placeholder="Phone / WhatsApp Number" class="w-full bg-white border border-hairline px-4 py-3 text-sm focus:outline-none focus:border-gold placeholder:text-charcoal/40">
@@ -420,13 +383,14 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
       <p id="form-error" class="text-[11px] text-rose hidden">Please fill in your name, phone, address and city to continue.</p>
     </div>
 
+    <a id="retry" hidden class="underline text-sm" target="_blank" rel="noopener noreferrer">Reopen WhatsApp draft</a>
     <button id="whatsapp-checkout-btn" class="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white py-4 text-xs tracking-widest2 uppercase font-medium hover:bg-[#1fb958] transition">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
         <path d="M12.04 2c-5.5 0-10 4.5-10 10 0 1.77.46 3.44 1.27 4.9L2 22l5.25-1.28A9.95 9.95 0 0 0 12.04 22c5.5 0 10-4.5 10-10s-4.5-10-10-10Zm5.87 14.2c-.25.7-1.4 1.34-1.94 1.4-.5.06-1.14.09-1.83-.11-.42-.13-.96-.31-1.66-.6-2.92-1.26-4.82-4.2-4.97-4.4-.15-.2-1.19-1.58-1.19-3.02s.76-2.15 1.03-2.44c.27-.29.6-.36.8-.36h.57c.18 0 .43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.63.18.31.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.23.57.35.08.13.08.72-.17 1.42Z"/>
       </svg>
       Order via WhatsApp (COD)
     </button>
-    <p class="text-center text-[11px] text-charcoal/40 mt-3">Cash on Delivery available across Pakistan</p>
+    <p class="text-center text-[11px] text-charcoal/40 mt-3">Tap Send in WhatsApp to confirm your order.</p>
   </div>
 </aside>
 
@@ -533,6 +497,13 @@ function createProductCard(product) {
   priceArea.append(price, mobileAdd);
   details.append(info, priceArea);
   card.append(imageWrap, details);
+  const link = document.createElement('a');
+  link.href = '?product=' + encodeURIComponent(product.id);
+  link.textContent = product.name;
+  name.replaceChildren(link);
+  card.onclick = e => {
+    if (!e.target.closest('button,a')) link.click();
+  };
   return card;
 }
 
@@ -628,6 +599,7 @@ function cartTotals() {
 }
 
 function renderCart() {
+  refreshCheckout();
   const { subtotal, itemCount } = cartTotals();
 
   saveCart();
@@ -719,74 +691,180 @@ document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('cli
   mobileMenu.classList.remove('flex');
 }));
 
-document.querySelectorAll('.category-nav').forEach(link => {
-  link.addEventListener('click', () => {
-    const selectedCategory = link.dataset.category;
-    if (categoryFilter && selectedCategory) {
-      categoryFilter.value = selectedCategory;
-      renderProducts();
-    }
+const byId = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const piece = params.get('product');
+if(piece){
+  for(const id of ['home','collections','catalog','about']) byId(id).hidden=true;
+  byId('product').hidden=false;
+}
+function photos(p){
+  return [...new Set([p.image,...(Array.isArray(p.images)?p.images:[])].filter(Boolean))];
+}
+function showPiece(p){
+  const page=byId('product');
+  page.innerHTML='<a class="underline" href="./#catalog">← All pieces</a>';
+  if(!p){page.append('  This piece is unavailable.');return;}
+  document.title=p.name+' | Ziva Jewels';
+  page.insertAdjacentHTML('beforeend',`
+    <div class="grid md:grid-cols-2 gap-8 mt-6">
+      <div><img id="main-photo"><div class="flex flex-wrap gap-2 mt-3" id="thumbs"></div></div>
+      <div class="space-y-5 self-center">
+        <a id="related" class="section-kicker text-xs uppercase"></a>
+        <h1 class="font-display text-4xl"></h1>
+        <p id="cost" class="text-xl"></p>
+        <p id="description" class="whitespace-pre-line"></p>
+        <button id="add" class="w-full btn-gold">Add to Cart</button>
+        <button id="buy" class="w-full">Order Now</button>
+        <p class="text-sm">Free shipping · Cash on delivery across Pakistan</p>
+      </div>
+    </div>`);
+  byId('related').href='?category='+encodeURIComponent(p.category)+'#catalog';
+  byId('related').textContent=p.category;
+  page.querySelector('h1').textContent=p.name;
+  byId('description').textContent=p.description||'';
+  byId('cost').textContent=formatPKR(p.price);
+  if(p.regular_price>p.price){
+    const old=document.createElement('s');
+    old.textContent=formatPKR(p.regular_price);
+    byId('cost').append(' ',old);
+  }
+  const main=byId('main-photo');
+  main.alt=p.name;
+  photos(p).forEach((url,i)=>{
+    const button=document.createElement('button');
+    button.className='thumb';
+    const img=new Image();
+    img.alt=p.name+' photo '+(i+1);
+    img.src=url;
+    button.append(img);
+    button.onclick=()=>{
+      main.src=url;
+      for(const b of byId('thumbs').children)b.setAttribute('aria-pressed',String(b===button));
+    };
+    byId('thumbs').append(button);
+    if(!i)button.click();
   });
+  byId('add').onclick=()=>addToCart(p.id);
+  byId('buy').onclick=()=>{
+    if(cart.some(item=>item.id===p.id))openCart();else addToCart(p.id);
+    byId('cust-name').focus();
+  };
+  if(p.stock<=0){byId('add').disabled=true;byId('add').textContent='Sold out';byId('buy').hidden=true;}
+}
+function showStore(){
+  if(piece)return showPiece(PRODUCTS.find(p=>String(p.id)===piece));
+  const picks=['Amara Open Heart Locket','Lumina Teardrop Bracelet','Mira Honeycomb Bangle','Isla Rope Hoops','Elara Pearl Ring'];
+  for(const opt of categoryFilter.options){
+    const list=PRODUCTS.filter(p=>p.category===opt.value)
+      .sort((a,b)=>Number(picks.includes(b.name))-Number(picks.includes(a.name)));
+    const urls=list.flatMap(photos);
+    if(!urls.length)continue;
+    const tile=document.createElement('a'),image=new Image();
+    tile.className='font-display text-xl text-center';
+    tile.href='?category='+encodeURIComponent(opt.value)+'#catalog';
+    image.alt=opt.text+' collection';
+    image.onerror=()=>{if(urls.length)image.src=urls.shift();else tile.remove();};
+    image.src=urls.shift();
+    tile.append(image,opt.text);
+    byId('tiles').append(tile);
+  }
+  const max=Math.max(0,...PRODUCTS.filter(p=>p.stock>0&&p.regular_price>p.price)
+    .map(p=>Math.floor(100*(p.regular_price-p.price)/p.regular_price)));
+  if(max){
+    byId('sale').firstElementChild.textContent='✦  MEGA SALE — UP TO '+max+'% OFF  ✦';
+    byId('sale').hidden=false;
+  }
+  const selected=params.get('category');
+  if([...categoryFilter.options].some(o=>o.value===selected))categoryFilter.value=selected;
+  renderProducts();
+  if(location.hash==='#catalog')byId('catalog').scrollIntoView({behavior:'instant'});
+}
+document.querySelectorAll('a[href*="#catalog"]').forEach(a=>{
+  if(!piece)a.onclick=e=>{
+    e.preventDefault();
+    productSearch.value='';
+    categoryFilter.value=a.dataset.category||'all';
+    history.replaceState(null,'',a.dataset.category?a.href:'./#catalog');
+    params.set('category',categoryFilter.value);
+    renderProducts();
+    byId('catalog').scrollIntoView();
+  };
 });
+categoryFilter.addEventListener('change',()=>history.replaceState(null,'','?category='+categoryFilter.value+'#catalog'));
 
 // ---- WHATSAPP CHECKOUT ----
-document.getElementById('whatsapp-checkout-btn').addEventListener('click', async () => {
-  if(!catalogueReady){showToast('Please wait for the catalogue to load');return;}
-  const name = document.getElementById('cust-name').value.trim();
-  const phone = document.getElementById('cust-phone').value.trim();
-  const address = document.getElementById('cust-address').value.trim();
-  const city = document.getElementById('cust-city').value.trim();
-  const auth = window.ZivaSupabase;
-  const user = auth?.currentUser;
-  if (!user) { document.getElementById('account-open-btn')?.click(); showToast('Please sign in before ordering'); return; }
-  if (!name || !phone || !address || !city || cart.length === 0) {
-    formErrorEl.classList.remove('hidden');
-    return;
-  }
+const checkout=byId('whatsapp-checkout-btn'), retry=byId('retry');
+const fields=['name','phone','address','city'].map(key=>byId('cust-'+key));
+let lastDraft;
+function refreshCheckout(){
+  const signed=window.ZivaSupabase?.currentUser;
+  byId('account-open-btn').querySelector('span').textContent=signed?'Account':'Sign In';
+  byId('checkout-mode').firstChild.nodeValue=signed?'Account checkout · Saved to your orders':'Guest checkout · ';
+  byId('track').hidden=!!signed;
+  retry.hidden=true;
+  retry.removeAttribute('href');
   formErrorEl.classList.add('hidden');
-
-  const { subtotal } = cartTotals();
-
-  const checkoutButton = document.getElementById('whatsapp-checkout-btn');
-  const originalButtonText = checkoutButton.textContent;
-  checkoutButton.disabled = true;
-  checkoutButton.textContent = 'Saving order…';
-  let savedOrder;
-  try {
-    const payload = { user_id:user.id, customer_name:name, customer_phone:phone, delivery_address:address, city, items:cart.map(item => ({product_id:String(item.id),name:String(item.name),unit_price:Number(item.price),quantity:Number(item.qty),line_total:Number(item.price*item.qty)})), subtotal, shipping:0, total:subtotal, payment_method:'Cash on Delivery', status:'awaiting_confirmation' };
-    const { data, error } = await auth.client.from('ziva_orders').insert(payload).select('id,order_number').single();
-    if (error) throw error;
-    savedOrder = data;
-  } catch (error) {
-    console.error(error);
-    formErrorEl.textContent = 'Could not save your order. Please try again.';
+}
+byId('track').onclick=()=>{closeCart();byId('account-open-btn').click();};
+fields.forEach(field=>field.addEventListener('input',refreshCheckout));
+checkout.onclick=async()=>{
+  if(!catalogueReady||!cart.length)return;
+  const [name,phone,address,city]=fields.map(el=>el.value.trim());
+  function fail(msg){
+    formErrorEl.textContent=msg;
     formErrorEl.classList.remove('hidden');
-    checkoutButton.disabled = false; checkoutButton.textContent = originalButtonText; return;
   }
-  let message = `Hello Ziva Jewels! I'd like to place an order (Cash on Delivery).\n\n`;
-  message += `*Order Number:* ${savedOrder.order_number}\n`;
-  message += `*Order Details:*\n`;
-  cart.forEach((item, idx) => {
-    message += `${idx + 1}. ${item.name} — Qty: ${item.qty} — ${formatPKR(item.price * item.qty)}\n`;
-  });
-  message += `\n*Subtotal:* ${formatPKR(subtotal)}`;
-  message += `\n*Shipping:* Free`;
-  message += `\n*Total:* ${formatPKR(subtotal)}\n`;
-  message += `\n*Customer Details:*\n`;
-  message += `Name: ${name}\n`;
-  message += `Phone: ${phone}\n`;
-  message += `Address: ${address}\n`;
-  message += `City: ${city}\n`;
-  message += `\nPlease confirm my order. Thank you!`;
-
-  const encodedMessage = encodeURIComponent(message);
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
-  const orderWindow = window.open(whatsappUrl, '_blank');
-  if (!orderWindow) window.location.href = whatsappUrl;
-  cart = []; saveCart(); renderCart();
-  checkoutButton.disabled = false; checkoutButton.textContent = originalButtonText;
-  showToast('Order ' + savedOrder.order_number + ' saved');
-});
+  if(name.length<2||name.length>100||city.length<2||city.length>100||address.length<5||address.length>500)
+    return fail('Enter your full name, city and complete delivery address.');
+  if(!/^\+?[\d ()-]{7,30}$/.test(phone)||phone.replace(/\D/g,'').length<7)
+    return fail('Enter a valid phone number including the area or mobile code.');
+  const auth=window.ZivaSupabase;
+  const {subtotal}=cartTotals();
+  const items=cart.map(item=>({product_id:String(item.id),name:item.name,quantity:item.qty,unit_price:item.price,line_total:item.price*item.qty}));
+  const payload={user_id:auth.currentUser?.id,customer_name:name,customer_phone:phone,delivery_address:address,city,items,subtotal,shipping:0,total:subtotal,payment_method:'Cash on Delivery',status:'awaiting_confirmation'};
+  const key=JSON.stringify(payload);
+  if(lastDraft?.key===key){retry.href=lastDraft.url;retry.hidden=false;retry.click();return;}
+  formErrorEl.classList.add('hidden');
+  checkout.disabled=true;
+  fields.forEach(f=>f.disabled=true);
+  cartItemsEl.inert=true;
+  const original=checkout.innerHTML;
+  checkout.textContent='Preparing order…';
+  let popup;
+  try{
+    popup=window.open('about:blank','_blank');
+    if(popup)popup.opener=null;
+    let number;
+    if(payload.user_id){
+      const {data,error}=await auth.client.from('ziva_orders').insert(payload).select('id,order_number').single();
+      if(error)throw error;
+      number=data.order_number;
+    }
+    if(payload.user_id!==auth.currentUser?.id){popup?.close();return fail('Account changed. Please check your order history.');}
+    const message=[
+      'Hello Ziva Jewels! I would like to order (Cash on Delivery).',
+      number?'Order number: '+number:'Guest checkout','',
+      ...items.map((item,i)=>(i+1)+'. '+item.name+' — Qty: '+item.quantity+' × '+formatPKR(item.unit_price)+' each = '+formatPKR(item.line_total)),
+      '', 'Subtotal: '+formatPKR(subtotal),'Shipping: Free','Total: '+formatPKR(subtotal),'',
+      'Name: '+name,'Phone: '+phone,'Address: '+address,'City: '+city,'','Please confirm my order. Thank you!'
+    ].join('\n');
+    const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message);
+    lastDraft={key,url};
+    retry.href=url;
+    retry.hidden=false;
+    if(popup&&!popup.closed)popup.location.replace(url);
+    else location.assign(url);
+  }catch(error){
+    popup?.close();
+    fail('Unable to complete checkout. Check your order history before retrying.');
+  }finally{
+    checkout.disabled=false;
+    fields.forEach(f=>f.disabled=false);
+    cartItemsEl.inert=false;
+    checkout.innerHTML=original;
+  }
+};
 
 // ---- NAV SHADOW ON SCROLL ----
 const navbar = document.getElementById('navbar');
@@ -803,7 +881,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 // ---- INIT ----
 productGrid.replaceChildren(); catalogStatus.textContent="Loading collection…";
-async function loadCatalogue(client){try{const rows=[];for(let offset=0;;offset+=500){const {data,error}=await client.from("ziva_products").select("id,name,category,price,regular_price,description,stock,image,images").eq("active",true).order("created_at").order("id").range(offset,offset+499);if(error)throw error;rows.push(...data);if(data.length<500)break;}PRODUCTS=rows.map(p=>({...p,price:Number(p.price),regular_price:Number(p.regular_price)}));cart=loadCart();catalogueReady=true;renderProducts();renderCart();}catch(e){console.error(e);catalogStatus.textContent="Unable to load collection. Please refresh.";}}
+async function loadCatalogue(client){try{const rows=[];for(let offset=0;;offset+=500){const {data,error}=await client.from("ziva_products").select("id,name,category,price,regular_price,description,stock,image,images").eq("active",true).order("created_at").order("id").range(offset,offset+499);if(error)throw error;rows.push(...data);if(data.length<500)break;}PRODUCTS=rows.map(p=>({...p,price:Number(p.price),regular_price:Number(p.regular_price)}));cart=loadCart();catalogueReady=true;showStore();renderCart();}catch(e){console.error(e);(piece?byId("product"):catalogStatus).textContent="Unable to load collection. Please refresh.";}}
 </script>
 
 
@@ -817,7 +895,7 @@ async function loadCatalogue(client){try{const rows=[];for(let offset=0;;offset+
     return;
   }
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  loadCatalogue(client);
+
   const overlay = document.getElementById("auth-overlay");
   const form = document.getElementById("auth-form");
   const title = document.getElementById("auth-title");
@@ -875,7 +953,7 @@ async function loadCatalogue(client){try{const rows=[];for(let offset=0;;offset+
     const { data, error } = await client.from("ziva_orders").select("order_number,items,total,status,created_at").eq("user_id", currentUser.id).order("created_at", {ascending:false}).limit(50);
     ordersLoading.textContent = "";
     if (error) { ordersLoading.textContent = "Could not load your orders. Please try again."; return; }
-    if (!data?.length) { ordersLoading.textContent = "No orders yet. Your purchases will appear here."; return; }
+    if (!data?.length) ordersLoading.textContent = "No orders yet. Your purchases will appear here.";
     const labels = {awaiting_confirmation:"Awaiting confirmation",confirmed:"Confirmed",processing:"Processing",dispatched:"Dispatched",delivered:"Delivered",cancelled:"Cancelled"};
     data.forEach(order => {
       const card = document.createElement("article"); card.className = "border border-hairline p-3 text-xs";
@@ -1028,12 +1106,16 @@ async function loadCatalogue(client){try{const rows=[];for(let offset=0;;offset+
 
   client.auth.onAuthStateChange((_event, session) => {
     currentUser = session?.user || null;
+    if(_event==='SIGNED_OUT'){fields.forEach(field=>field.value='');lastDraft=null;}
+    refreshCheckout();
     accountBtn?.setAttribute("aria-label", currentUser ? "Account signed in" : "Customer account");
     accountBtn?.setAttribute("title", currentUser ? "Signed in: " + currentUser.email : "Sign in or create account");
-    if (currentUser && !overlay.classList.contains("hidden")) showSignedIn(currentUser);
+    if (currentUser && !overlay.classList.contains("hidden")) setTimeout(()=>{if(currentUser)showSignedIn(currentUser);},0);
   });
+  loadCatalogue(client);
   client.auth.getSession().then(({ data }) => {
     currentUser = data.session?.user || null;
+    refreshCheckout();
     accountBtn?.setAttribute("aria-label", currentUser ? "Account signed in" : "Customer account");
     accountBtn?.setAttribute("title", currentUser ? "Signed in: " + currentUser.email : "Sign in or create account");
     const hashParams = new URLSearchParams(window.location.hash.slice(1));
