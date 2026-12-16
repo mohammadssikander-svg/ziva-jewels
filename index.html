@@ -95,8 +95,17 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
 [hidden]{display:none!important}
 html{scroll-padding-top:136px}
 #sale{display:block;background:linear-gradient(95deg,#820e20,#bc1828,#820e20);color:white;text-align:center;line-height:34px;font-size:clamp(11px,2.5vw,13px);font-weight:600;letter-spacing:.14em}
-@keyframes glow{50%{opacity:.72;text-shadow:0 0 10px #ffc98d}}
-@media(prefers-reduced-motion:no-preference){#sale span{animation:glow 1.6s ease-in-out 3}}
+#sale{overflow:hidden;box-shadow:inset 0 -1px #efcb8780;font-size:clamp(10px,3vw,13px);letter-spacing:.08em;background:linear-gradient(105deg,#700d20,#be192f 50%,#700d20)}
+#sale span{display:block;grid-area:1/1;padding:0 4px}
+#sale span::before,#sale span::after{content:" ✦ ";color:#ffda93}
+#sale.rotating{display:grid}
+@keyframes offerSlide{0%,43%{transform:translateX(0)}50%,93%{transform:translateX(-100%)}93.01%{transform:translateX(100%)}100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:no-preference){
+ #sale.rotating span{animation:offerSlide 10s ease-in-out infinite}
+ #sale.rotating span:first-child{animation-delay:-5s}
+ #sale:hover span,#sale:focus span{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){#sale.rotating{line-height:20px}#sale span{grid-area:auto}}
 #navbar>div:first-of-type{height:96px}
 #mobile-menu{max-height:calc(100dvh - 118px);overflow:auto}
 #tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
@@ -123,7 +132,7 @@ html{scroll-padding-top:136px}
 
 <!-- ============ NAVBAR ============ -->
 <header id="navbar" class="fixed top-0 left-0 right-0 z-40 bg-cream/90 backdrop-blur-md border-b border-hairline transition-all">
-  <a id="sale" href="./#catalog" hidden><span></span></a>
+  <a id="sale" href="./#catalog" ><span hidden></span><span>FREE DELIVERY ON PKR 2,500+</span></a>
   <div class="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between h-20">
 
     <!-- mobile menu btn -->
@@ -366,11 +375,11 @@ html{scroll-padding-top:136px}
       <span id="cart-subtotal" class="font-medium">PKR 0</span>
     </div>
     <div class="flex justify-between text-sm mb-4">
-      <span class="text-charcoal/60">Shipping</span>
-      <span class="font-medium">Free</span>
+      <span class="text-charcoal/60">Delivery</span>
+      <span id="delivery-charge" class="font-medium"></span>
     </div>
     <div class="flex justify-between text-base font-semibold mb-5 pt-3 border-t border-hairline">
-      <span>Total</span>
+      <span>Grand total</span>
       <span id="cart-total">PKR 0</span>
     </div>
 
@@ -595,12 +604,13 @@ function removeItem(id) {
 function cartTotals() {
   const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
   const itemCount = cart.reduce((sum, i) => sum + i.qty, 0);
-  return { subtotal, itemCount };
+  const shipping = itemCount && subtotal < 2500 ? 200 : 0;
+  return { subtotal, itemCount, shipping, total: subtotal + shipping };
 }
 
 function renderCart() {
   refreshCheckout();
-  const { subtotal, itemCount } = cartTotals();
+  const { subtotal, itemCount, shipping, total } = cartTotals();
 
   saveCart();
 
@@ -657,7 +667,8 @@ function renderCart() {
   cartItemsEl.querySelectorAll('.remove-item').forEach(b => b.addEventListener('click', () => removeItem(b.dataset.id)));
 
   cartSubtotalEl.textContent = formatPKR(subtotal);
-  cartTotalEl.textContent = formatPKR(subtotal);
+  byId('delivery-charge').textContent = shipping ? formatPKR(shipping) : 'Free';
+  cartTotalEl.textContent = formatPKR(total);
 }
 
 // ---- DRAWER OPEN/CLOSE ----
@@ -716,7 +727,7 @@ function showPiece(p){
         <p id="description" class="whitespace-pre-line"></p>
         <button id="add" class="w-full btn-gold">Add to Cart</button>
         <button id="buy" class="w-full">Order Now</button>
-        <p class="text-sm">Free shipping · Cash on delivery across Pakistan</p>
+        <p class="text-sm">Delivery PKR 200 · Free on orders of PKR 2,500 or more · Cash on delivery across Pakistan</p>
       </div>
     </div>`);
   byId('related').href='?category='+encodeURIComponent(p.category)+'#catalog';
@@ -772,8 +783,9 @@ function showStore(){
   const max=Math.max(0,...PRODUCTS.filter(p=>p.stock>0&&p.regular_price>p.price)
     .map(p=>Math.floor(100*(p.regular_price-p.price)/p.regular_price)));
   if(max){
-    byId('sale').firstElementChild.textContent='✦  MEGA SALE — UP TO '+max+'% OFF  ✦';
-    byId('sale').hidden=false;
+    byId('sale').firstElementChild.textContent='MEGA SALE — UP TO '+max+'% OFF';
+    byId('sale').firstElementChild.hidden=false;
+    byId('sale').classList.add('rotating');
   }
   const selected=params.get('category');
   if([...categoryFilter.options].some(o=>o.value===selected))categoryFilter.value=selected;
@@ -820,9 +832,9 @@ checkout.onclick=async()=>{
   if(!/^\+?[\d ()-]{7,30}$/.test(phone)||phone.replace(/\D/g,'').length<7)
     return fail('Enter a valid phone number including the area or mobile code.');
   const auth=window.ZivaSupabase;
-  const {subtotal}=cartTotals();
+  const {subtotal,shipping,total}=cartTotals();
   const items=cart.map(item=>({product_id:String(item.id),name:item.name,quantity:item.qty,unit_price:item.price,line_total:item.price*item.qty}));
-  const payload={user_id:auth.currentUser?.id,customer_name:name,customer_phone:phone,delivery_address:address,city,items,subtotal,shipping:0,total:subtotal,payment_method:'Cash on Delivery',status:'awaiting_confirmation'};
+  const payload={user_id:auth.currentUser?.id,customer_name:name,customer_phone:phone,delivery_address:address,city,items,subtotal,shipping,total,payment_method:'Cash on Delivery',status:'awaiting_confirmation'};
   const key=JSON.stringify(payload);
   if(lastDraft?.key===key){retry.href=lastDraft.url;retry.hidden=false;retry.click();return;}
   formErrorEl.classList.add('hidden');
@@ -846,7 +858,7 @@ checkout.onclick=async()=>{
       'Hello Ziva Jewels! I would like to order (Cash on Delivery).',
       number?'Order number: '+number:'Guest checkout','',
       ...items.map((item,i)=>(i+1)+'. '+item.name+' — Qty: '+item.quantity+' × '+formatPKR(item.unit_price)+' each = '+formatPKR(item.line_total)),
-      '', 'Subtotal: '+formatPKR(subtotal),'Shipping: Free','Total: '+formatPKR(subtotal),'',
+      '', 'Subtotal: '+formatPKR(subtotal),'Delivery: '+(shipping?formatPKR(shipping):'Free'),'Total: '+formatPKR(total),'',
       'Name: '+name,'Phone: '+phone,'Address: '+address,'City: '+city,'','Please confirm my order. Thank you!'
     ].join('\n');
     const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message);
