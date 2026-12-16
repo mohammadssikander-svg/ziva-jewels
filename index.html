@@ -94,18 +94,18 @@ footer{background:var(--zg)!important;color:var(--zi)!important}
 <style>
 [hidden]{display:none!important}
 html{scroll-padding-top:136px}
-#sale{display:block;background:linear-gradient(95deg,#820e20,#bc1828,#820e20);color:white;text-align:center;line-height:34px;font-size:clamp(11px,2.5vw,13px);font-weight:600;letter-spacing:.14em}
-#sale{overflow:hidden;box-shadow:inset 0 -1px #efcb8780;font-size:clamp(10px,3vw,13px);letter-spacing:.08em;background:linear-gradient(105deg,#700d20,#be192f 50%,#700d20)}
-#sale span{display:block;grid-area:1/1;padding:0 4px}
-#sale span::before,#sale span::after{content:" ✦ ";color:#ffda93}
-#sale.rotating{display:grid}
-@keyframes offerSlide{0%,43%{transform:translateX(0)}50%,93%{transform:translateX(-100%)}93.01%{transform:translateX(100%)}100%{transform:translateX(0)}}
-@media(prefers-reduced-motion:no-preference){
- #sale.rotating span{animation:offerSlide 10s ease-in-out infinite}
- #sale.rotating span:first-child{animation-delay:-5s}
- #sale:hover span,#sale:focus span{animation-play-state:paused}
-}
-@media(prefers-reduced-motion:reduce){#sale.rotating{line-height:20px}#sale span{grid-area:auto}}
+#delivery-offer,#sale{display:block;text-align:center;font-weight:600;letter-spacing:.1em;font-size:clamp(10px,2.8vw,12px)}
+#delivery-offer{overflow:hidden;background:linear-gradient(105deg,#092c25,#215648,#092c25);color:#fff9ea;border-bottom:1px solid #d5b778}
+#delivery-offer span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px}
+#delivery-offer svg{width:22px;color:#f2d393}
+#delivery-offer b{color:#ffe09b}
+#sale{background:linear-gradient(95deg,#820e20,#bc1828,#820e20);color:white;line-height:26px}
+@keyframes glideOffer{0%,75%{transform:translateX(0)}87%{transform:translateX(-100%)}87.01%{transform:translateX(100%)}100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:no-preference){#delivery-offer span{animation:glideOffer 8s ease-in-out infinite}#delivery-offer:focus span{animation-play-state:paused}}
+html{scroll-padding-top:165px}
+#navbar #mobile-menu{max-height:calc(100dvh - 145px)}
+body #product{padding-top:168px}
+@media(max-width:1023px){body #home{padding-top:143px}}
 #navbar>div:first-of-type{height:96px}
 #mobile-menu{max-height:calc(100dvh - 118px);overflow:auto}
 #tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
@@ -132,7 +132,8 @@ html{scroll-padding-top:136px}
 
 <!-- ============ NAVBAR ============ -->
 <header id="navbar" class="fixed top-0 left-0 right-0 z-40 bg-cream/90 backdrop-blur-md border-b border-hairline transition-all">
-  <a id="sale" href="./#catalog" ><span hidden></span><span>FREE DELIVERY ON PKR 2,500+</span></a>
+  <a id="delivery-offer" href="./#catalog"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 17H2V5h12v12H9m5-9h5l3 5v4h-2m-4 0h-2m1-4h7"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>FREE DELIVERY ON <b>PKR 2,500+</b></span></a>
+  <a id="sale" href="./#catalog" hidden><span></span></a>
   <div class="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between h-20">
 
     <!-- mobile menu btn -->
@@ -784,8 +785,7 @@ function showStore(){
     .map(p=>Math.floor(100*(p.regular_price-p.price)/p.regular_price)));
   if(max){
     byId('sale').firstElementChild.textContent='MEGA SALE — UP TO '+max+'% OFF';
-    byId('sale').firstElementChild.hidden=false;
-    byId('sale').classList.add('rotating');
+    byId('sale').hidden=false;
   }
   const selected=params.get('category');
   if([...categoryFilter.options].some(o=>o.value===selected))categoryFilter.value=selected;
