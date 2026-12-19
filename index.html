@@ -306,7 +306,59 @@ body #product{padding-top:168px}
       <span>Crafted with care in Pakistan</span>
     </div>
   </div>
+<button type="button" id="ziva-settings" class="block mx-auto text-xs underline mt-4">Cookie settings</button>
 </footer>
+<aside id="ziva-consent" hidden style="position:fixed;bottom:12px;left:12px;max-width:min(360px,94vw);padding:18px;background:#fffaf1;color:#282320;box-shadow:0 3px 24px #0003;border-radius:12px;z-index:99999;font:14px/1.5 system-ui">
+Allow Google Analytics cookies to help Ziva Jewels understand visits, product views and checkout activity? You can change this in Cookie settings.
+<div style="display:flex;gap:12px;margin-top:10px"><button type="button" style="flex:1;padding:8px;border:1px solid">Decline</button><button type="button" style="flex:1;padding:8px;border:1px solid">Allow</button></div>
+</aside>
+<script>
+(()=>{
+ const box=document.getElementById('ziva-consent'), key='zivaAnalytics', id='G-8BM8ZE7YS8';
+ let enabled=false, pending=null;
+ window.zivaTrack=(event,rows)=>{
+   try {
+     const items=rows.map(r=>({item_id:String(r.id),item_name:r.name,price:Number(r.price),quantity:r.qty||1}));
+     const data={currency:'PKR',value:items.reduce((a,b)=>a+b.price*b.quantity,0),items};
+     if(enabled) window.gtag('event',event,data);
+     else if(event==='view_item'&&!box.hidden) pending=data;
+   } catch {}
+ };
+ document.getElementById('ziva-settings').onclick=()=>box.hidden=false;
+ function choose(allow){
+   box.hidden=true;
+   try{localStorage.setItem(key,allow?'yes':'no')}catch{}
+   window['ga-disable-'+id]=!allow;
+   if(!allow){
+     pending=null;
+     enabled=false;
+     for(const c of document.cookie.split(';')){
+       const name=c.trim().split('=')[0];
+       if(name==='_ga'||name==='_ga_'+id.slice(2)) document.cookie=name+'=; Max-Age=0; Path=/';
+     }
+     return;
+   }
+   if(enabled)return;
+   enabled=true;
+   window.dataLayer=window.dataLayer||[];
+   window.gtag=function(){window.dataLayer.push(arguments)};
+   gtag('js',new Date());
+   gtag('config',id,{page_location:location.origin+location.pathname,page_referrer:document.referrer?new URL(document.referrer).origin:'',allow_google_signals:false,allow_ad_personalization_signals:false});
+   if(pending)gtag('event','view_item',pending);
+   pending=null;
+   if(!document.getElementById('ziva-ga')){
+     const script=document.createElement('script');
+     script.id='ziva-ga';script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+     document.head.append(script);
+   }
+ }
+ box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>choose(i===1));
+ let saved;
+ try{saved=localStorage.getItem(key)}catch{}
+ if(saved==='yes')choose(true);
+ else if(saved!=='no')box.hidden=false;
+})();
+</script>
 
 
 <!-- ============ CUSTOMER AUTH MODAL ============ -->
@@ -580,6 +632,7 @@ function addToCart(id) {
   }
   saveCart();
   renderCart();
+  window.zivaTrack?.('add_to_cart',[product]);
   showToast(product.name + ' added to bag');
   openCart();
 }
@@ -735,6 +788,7 @@ function showPiece(p){
   byId('related').textContent=p.category;
   page.querySelector('h1').textContent=p.name;
   byId('description').textContent=p.description||'';
+  window.zivaTrack?.('view_item',[p]);
   byId('cost').textContent=formatPKR(p.price);
   if(p.regular_price>p.price){
     const old=document.createElement('s');
@@ -820,6 +874,10 @@ function refreshCheckout(){
 }
 byId('track').onclick=()=>{closeCart();byId('account-open-btn').click();};
 fields.forEach(field=>field.addEventListener('input',refreshCheckout));
+let checkoutStarted=false;
+fields.forEach(field=>field.addEventListener('input',()=>{
+ if(cart.length&&!checkoutStarted){checkoutStarted=true;window.zivaTrack?.('begin_checkout',cart);}
+}));
 checkout.onclick=async()=>{
   if(!catalogueReady||!cart.length)return;
   const [name,phone,address,city]=fields.map(el=>el.value.trim());
@@ -863,6 +921,9 @@ checkout.onclick=async()=>{
     ].join('\n');
     const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message);
     lastDraft={key,url};
+    if(!checkoutStarted)window.zivaTrack?.('begin_checkout',cart);
+    checkoutStarted=false;
+    window.zivaTrack?.('whatsapp_checkout',cart);
     retry.href=url;
     retry.hidden=false;
     if(popup&&!popup.closed)popup.location.replace(url);
