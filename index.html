@@ -1167,7 +1167,7 @@ async function loadCatalogue(client){try{const rows=[];for(let offset=0;;offset+
     const email = emailInput.value.trim();
     if (!email) return say("Enter your email address first.", true);
     const { error } = await client.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin
+      redirectTo: https://zivajewels.netlify.app
     });
     if (error) say(error.message, true);
     else say("If an account exists for this email, a password reset link will be sent.");
@@ -1195,7 +1195,7 @@ async function loadCatalogue(client){try{const rows=[];for(let offset=0;;offset+
           password,
           options: {
             data: { full_name: fullName },
-            emailRedirectTo: window.location.origin
+            emailRedirectTo: https://zivajewels.netlify.app
           }
         });
         if (error) throw error;
