@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="45 30 545 235" role="img" aria-labelledby="title desc">
 <title id="title">Ziva Jewels</title><desc id="desc">Ziva wordmark with a circular Z emblem and straight Jewels lettering.</desc>
-<rect width="720" height="300" fill="#f7f4ed"/>
 <circle cx="155" cy="145" r="104" fill="none" stroke="#19372f" stroke-width="8"/>
 <path d="M91 103 C112 69 194 62 212 88 C229 112 164 177 95 202 C127 191 168 194 203 211" fill="none" stroke="#19372f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="300" y="155" fill="#19372f" font-family="Georgia, 'Times New Roman', serif" font-size="104" letter-spacing="1">Ziva</text>

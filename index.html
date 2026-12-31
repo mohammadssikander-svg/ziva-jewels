@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ziva Jewels — Timeless Elegance, Modern Charm</title>
-<meta name="description" content="Discover elegant everyday jewelry at Ziva Jewels. Shop necklaces, bangles, bracelets, earrings and more across Pakistan."><meta name="theme-color" content="#fbfbf7"><link rel="icon" type="image/svg+xml" href="images/ziva-logo.svg">
+<meta name="description" content="Shop elegant necklaces, bangles, bracelets, earrings, rings and everyday jewellery at Ziva Jewels Pakistan. Cash on delivery and free delivery on qualifying orders.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://zivajewels.netlify.app/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ziva Jewels"><meta property="og:title" content="Ziva Jewels — Timeless Elegance, Modern Charm"><meta property="og:description" content="Discover elegant everyday jewellery at Ziva Jewels Pakistan."><meta property="og:url" content="https://zivajewels.netlify.app/"><meta name="theme-color" content="#fbfbf7"><link rel="icon" type="image/svg+xml" href="images/ziva-logo.svg">
 
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
@@ -43,7 +46,24 @@ html{scroll-behavior:smooth;scroll-padding-top:104px}
 body{background:var(--zi);color:var(--zg)}
 #navbar{background:rgba(253,252,248,.99)!important;border-color:#e9e4da!important}
 #navbar>div:first-child{height:96px}
-.site-logo{width:124px;height:94px;object-fit:contain;mix-blend-mode:multiply}
+.site-logo{width:158px;height:68px;object-fit:contain;mix-blend-mode:multiply;display:block}
+.footer-logo{width:190px;height:92px;object-fit:contain;background:transparent;padding:0}
+#navbar{background:rgba(247,244,237,.88)!important;backdrop-filter:blur(12px)}
+#navbar>div:first-child{height:76px}
+#home{margin-top:0}
+.wishlist-heart{position:absolute;top:12px;right:12px;z-index:4;width:38px;height:38px;border-radius:50%;background:#fffdf8eF;color:#19372f;display:grid;place-items:center;font-size:21px;box-shadow:0 2px 10px #0002}
+.wishlist-heart[aria-pressed=true]{color:#a3263b}
+.prod-secondary{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.prod-card:hover .prod-secondary{opacity:1}
+.discount-pill{position:absolute;top:12px;left:12px;background:#7c1c2c;color:#fff8e9;padding:6px 9px;font-size:10px;letter-spacing:.1em;z-index:3}
+#recently-viewed .prod-card{min-width:220px}
+#recent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+#review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.review-card{background:#fcfbf8;border:1px solid #ded7c9;padding:20px}
+#ziva-whatsapp-float{position:fixed;right:20px;bottom:22px;z-index:45;width:56px;height:56px;border-radius:50%;background:#25d366;color:white;display:grid;place-items:center;box-shadow:0 4px 18px #0003}
+#ziva-whatsapp-float svg{width:27px;height:27px}
+@media(max-width:1023px){.site-logo{width:124px;height:62px}#navbar>div:first-child{height:72px}}
+@media(prefers-reduced-motion:reduce){.prod-secondary{transition:none}}
 .footer-logo{width:146px;height:124px;object-fit:contain;background:var(--zi);padding:2px;border-radius:0}
 .nav-link{color:#263a33;letter-spacing:.13em;white-space:nowrap;font-size:11px}
 .nav-link:after{background:var(--zb)}
@@ -167,6 +187,7 @@ body #product{padding-top:168px}
       <span>Sign In</span>
     </button>
 
+    <button id="wishlist-open-btn" class="relative flex items-center justify-center w-10 h-10" aria-label="Open wishlist" title="Wishlist"><span aria-hidden="true" class="text-2xl leading-none">♡</span><span id="wishlist-count" class="absolute -top-1 -right-1 bg-gold text-charcoal text-[10px] font-semibold w-4 h-4 rounded-full hidden">0</span></button>
     <!-- cart -->
     <button id="cart-open-btn" class="relative flex items-center justify-center w-10 h-10 group" aria-label="Open cart">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.3">
@@ -259,6 +280,25 @@ body #product{padding-top:168px}
   </div>
   <p id="catalog-status" class="text-center text-sm text-charcoal/50 mb-6" aria-live="polite"></p>
   <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"></div>
+</section>
+<section id="recently-viewed" class="max-w-7xl mx-auto px-6 md:px-10 py-12" hidden><div class="text-center mb-8"><p class="section-kicker mb-2">Your browsing</p><h2 class="font-display text-4xl">Recently Viewed</h2></div><div id="recent-grid"></div></section>
+<section id="wishlist-page" class="max-w-7xl mx-auto px-6 md:px-10 py-24" hidden><div class="text-center mb-10"><p class="section-kicker mb-2">Saved with love</p><h1 class="font-display text-4xl md:text-5xl">Your Wishlist</h1><p class="text-sm text-charcoal/60 mt-3">Your favourite pieces, all in one place.</p></div><div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"></div><p id="wishlist-empty" class="text-center text-sm text-charcoal/60" hidden>Your wishlist is empty. Tap the heart on any piece to save it.</p><div class="text-center mt-10"><a href="./#catalog" class="btn-gold inline-block px-8 py-3 text-xs uppercase tracking-widest">Continue Shopping</a></div></section>
+
+<!-- ============ CUSTOMER REVIEWS ============ -->
+<section id="customer-reviews" class="max-w-7xl mx-auto px-6 md:px-10 py-20">
+ <div class="text-center mb-10"><p class="section-kicker mb-2">Kind words</p><h2 class="font-display text-4xl md:text-5xl">What Our Customers Say</h2><p class="text-sm text-charcoal/60 mt-3">Verified customer feedback, shared with permission.</p></div>
+ <div id="review-list"></div>
+ <div class="max-w-xl mx-auto mt-12 bg-white border border-hairline p-6">
+  <h3 class="font-display text-2xl mb-4">Share your experience</h3>
+  <form id="review-form" class="grid gap-3">
+   <input id="review-name" maxlength="100" required placeholder="Your name" class="border border-hairline px-4 py-3 text-sm">
+   <select id="review-product" class="border border-hairline px-4 py-3 text-sm"><option value="">General store experience</option></select>
+   <select id="review-rating" required class="border border-hairline px-4 py-3 text-sm"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select>
+   <textarea id="review-text" minlength="10" maxlength="1200" required placeholder="Tell us about your experience (10–1200 characters)" class="border border-hairline px-4 py-3 text-sm"></textarea>
+   <p id="review-message" class="text-xs" role="status"></p>
+   <button class="btn-gold py-3 text-xs uppercase tracking-widest">Submit review for approval</button>
+  </form>
+ </div>
 </section>
 
 <!-- ============ ABOUT ============ -->
@@ -468,7 +508,8 @@ Allow Google Analytics cookies to help Ziva Jewels understand visits, product vi
 =================================================================== */
 
 // ---- CONFIG ----
-const WHATSAPP_NUMBER = "923343116775";
+let WHATSAPP_NUMBER = "923343116775";
+let STORE_SETTINGS={delivery_fee:200,free_delivery_threshold:2500,sale_enabled:true,sale_text:'✨ NEW YEAR SALE — UP TO 70% OFF ✨'};
 
 // ---- PRODUCT DATA ----
 let PRODUCTS = [];
@@ -533,7 +574,12 @@ function createProductCard(product) {
   addButton.className = 'quickadd absolute bottom-4 left-4 right-4 btn-gold py-3 text-[11px] tracking-widest2 uppercase text-center font-medium';
   addButton.textContent = product.stock > 0 ? "Add to Bag" : "Sold out"; addButton.disabled = product.stock <= 0;
   addButton.addEventListener('click', () => addToCart(product.id));
-  imageWrap.append(image, addButton);
+  imageWrap.append(image);
+  const galleryPhotos=[...new Set([product.image,...(Array.isArray(product.images)?product.images:[])].filter(Boolean))];
+  if(galleryPhotos.length>1){const second=new Image();second.src=galleryPhotos[1];second.alt='';second.className='prod-secondary';second.loading='lazy';imageWrap.append(second);let photoIndex=0,touchX=0;imageWrap.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});imageWrap.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35){photoIndex=(photoIndex+(dx<0?1:-1)+galleryPhotos.length)%galleryPhotos.length;image.src=galleryPhotos[photoIndex];second.style.opacity='0';if(photoIndex===1)second.style.opacity='1';else if(photoIndex===0)second.style.opacity='0';}},{passive:true});}
+  const heart=document.createElement('button');heart.type='button';heart.className='wishlist-heart';heart.textContent='♡';heart.setAttribute('aria-label','Add to wishlist');heart.setAttribute('aria-pressed','false');heart.onclick=e=>{e.stopPropagation();toggleWishlist(product.id);};imageWrap.append(heart);
+  if(product.regular_price>product.price){const percent=Math.round((product.regular_price-product.price)*100/product.regular_price),badge=document.createElement('span');badge.className='discount-pill';badge.textContent=percent+'% OFF';imageWrap.append(badge);}
+  imageWrap.append(addButton);
 
   const details = document.createElement('div');
   details.className = 'p-5 text-center flex flex-col flex-1 justify-between';
@@ -550,7 +596,7 @@ function createProductCard(product) {
   priceArea.className = 'mt-4';
   const price = document.createElement('p');
   price.className = 'font-body text-base font-semibold text-charcoal mb-3';
-  price.textContent = formatPKR(product.price); if(product.regular_price>product.price){const old=document.createElement("s");old.className="text-xs text-charcoal/50 ml-2";old.textContent=formatPKR(product.regular_price);price.append(old);}
+  price.textContent = formatPKR(product.price); if(product.regular_price>product.price){const old=document.createElement("s");old.className="text-xs text-charcoal/50 ml-2";old.textContent=formatPKR(product.regular_price);price.append(old);const saved=document.createElement('span');saved.className='block text-xs text-rose mt-1';saved.textContent='You save '+formatPKR(product.regular_price-product.price);price.append(saved);}
   const mobileAdd = document.createElement('button');
   mobileAdd.type = 'button';
   mobileAdd.className = 'w-full sm:hidden btn-gold py-3 text-[11px] tracking-widest2 uppercase font-medium';
@@ -658,7 +704,8 @@ function removeItem(id) {
 function cartTotals() {
   const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
   const itemCount = cart.reduce((sum, i) => sum + i.qty, 0);
-  const shipping = itemCount && subtotal < 2500 ? 200 : 0;
+  const fee=Math.max(0,Number(STORE_SETTINGS.delivery_fee)||0),threshold=Math.max(0,Number(STORE_SETTINGS.free_delivery_threshold)||0);
+  const shipping = itemCount && subtotal < threshold ? fee : 0;
   return { subtotal, itemCount, shipping, total: subtotal + shipping };
 }
 
@@ -722,6 +769,8 @@ function renderCart() {
 
   cartSubtotalEl.textContent = formatPKR(subtotal);
   byId('delivery-charge').textContent = shipping ? formatPKR(shipping) : 'Free';
+  const deliveryOffer=byId('delivery-offer');if(deliveryOffer)deliveryOffer.querySelector('b').textContent='PKR '+Number(STORE_SETTINGS.free_delivery_threshold).toLocaleString('en-PK')+'+';
+  if(deliveryOffer)deliveryOffer.querySelector('span').innerHTML='FREE DELIVERY ON <b>PKR '+Number(STORE_SETTINGS.free_delivery_threshold).toLocaleString('en-PK')+'+</b>';
   cartTotalEl.textContent = formatPKR(total);
 }
 
@@ -759,6 +808,7 @@ document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('cli
 const byId = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const piece = params.get('product');
+const wishlistMode=params.get('wishlist')==='1';
 if(piece){
   for(const id of ['home','collections','catalog','about']) byId(id).hidden=true;
   byId('product').hidden=false;
@@ -768,6 +818,7 @@ function photos(p){
 }
 function showPiece(p){
   const page=byId('product');
+  rememberViewed(p?.id);
   page.innerHTML='<a class="underline" href="./#catalog">← All pieces</a>';
   if(!p){page.append('  This piece is unavailable.');return;}
   document.title=p.name+' | Ziva Jewels';
@@ -780,6 +831,7 @@ function showPiece(p){
         <p id="cost" class="text-xl"></p>
         <p id="description" class="whitespace-pre-line"></p>
         <button id="add" class="w-full btn-gold">Add to Cart</button>
+        <button id="detail-wishlist" class="w-full">♡ Save to Wishlist</button>
         <button id="buy" class="w-full">Order Now</button>
         <p class="text-sm">Delivery PKR 200 · Free on orders of PKR 2,500 or more · Cash on delivery across Pakistan</p>
       </div>
@@ -812,6 +864,7 @@ function showPiece(p){
     if(!i)button.click();
   });
   byId('add').onclick=()=>addToCart(p.id);
+  byId('detail-wishlist').onclick=()=>toggleWishlist(p.id);
   byId('buy').onclick=()=>{
     if(cart.some(item=>item.id===p.id))openCart();else addToCart(p.id);
     byId('cust-name').focus();
@@ -835,12 +888,8 @@ function showStore(){
     tile.append(image,opt.text);
     byId('tiles').append(tile);
   }
-  const max=Math.max(0,...PRODUCTS.filter(p=>p.stock>0&&p.regular_price>p.price)
-    .map(p=>Math.floor(100*(p.regular_price-p.price)/p.regular_price)));
-  if(max){
-    byId('sale').firstElementChild.textContent='MEGA SALE — UP TO '+max+'% OFF';
-    byId('sale').hidden=false;
-  }
+  const max=Math.max(0,...PRODUCTS.filter(p=>p.stock>0&&p.regular_price>p.price).map(p=>Math.floor(100*(p.regular_price-p.price)/p.regular_price)));
+  if(STORE_SETTINGS.sale_enabled&&max){byId('sale').firstElementChild.textContent=(STORE_SETTINGS.sale_text||('MEGA SALE — UP TO '+max+'% OFF')).replace(/70%/g,max+'%');byId('sale').hidden=false;}else byId('sale').hidden=true;
   const selected=params.get('category');
   if([...categoryFilter.options].some(o=>o.value===selected))categoryFilter.value=selected;
   renderProducts();
@@ -1200,6 +1249,38 @@ async function loadCatalogue(client){try{const rows=[];for(let offset=0;;offset+
   });
 })();
 </script>
+
+
+
+<script>
+/* Ziva Jewels: synced wishlist, recent browsing, customer reviews and dynamic settings. */
+(()=>{
+ const $=id=>document.getElementById(id), wishKey='ziva-wishlist-v1',recentKey='ziva-recent-v1';
+ let wishlist=[],recent=[];
+ try{wishlist=JSON.parse(localStorage.getItem(wishKey)||'[]');recent=JSON.parse(localStorage.getItem(recentKey)||'[]');}catch{wishlist=[];recent=[];}
+ const safeIds=a=>Array.isArray(a)?[...new Set(a.map(String))].slice(0,100):[];
+ wishlist=safeIds(wishlist);recent=safeIds(recent);
+ const saveWish=()=>{try{localStorage.setItem(wishKey,JSON.stringify(wishlist));}catch{}};
+ const saveRecent=()=>{try{localStorage.setItem(recentKey,JSON.stringify(recent));}catch{}};
+ function paintCount(){const n=$('wishlist-count');if(n){n.textContent=wishlist.length;n.classList.toggle('hidden',!wishlist.length);}document.querySelectorAll('.wishlist-heart').forEach(b=>{const card=b.closest('.prod-card'),id=card?.querySelector('a[href*="product="]')?.href;const active=id&&wishlist.includes(new URL(id).searchParams.get('product'));b.setAttribute('aria-pressed',String(!!active));b.textContent=active?'♥':'♡';});}
+ async function syncFromCloud(){const auth=window.ZivaSupabase;if(!auth?.currentUser)return;const uid=auth.currentUser.id;const db=auth.client;const {data,error}=await db.from('ziva_wishlists').select('product_id').eq('user_id',uid);if(error){console.warn('Wishlist sync unavailable',error);return;}const cloud=safeIds((data||[]).map(x=>x.product_id));const guest=wishlist.filter(id=>!cloud.includes(id));if(guest.length){const {error:upErr}=await db.from('ziva_wishlists').upsert(guest.map(product_id=>({user_id:uid,product_id})),{onConflict:'user_id,product_id'});if(upErr)console.warn(upErr);else cloud.push(...guest);}wishlist=safeIds(cloud);saveWish();renderWishlist();paintCount();}
+ window.toggleWishlist=async id=>{id=String(id);const exists=wishlist.includes(id);wishlist=exists?wishlist.filter(x=>x!==id):[...wishlist,id];saveWish();paintCount();renderWishlist();const auth=window.ZivaSupabase;if(auth?.currentUser){const result=exists?await auth.client.from('ziva_wishlists').delete().eq('user_id',auth.currentUser.id).eq('product_id',id):await auth.client.from('ziva_wishlists').upsert({user_id:auth.currentUser.id,product_id:id},{onConflict:'user_id,product_id'});if(result.error)console.warn('Wishlist sync error',result.error);}if(typeof showToast==='function')showToast(exists?'Removed from wishlist':'Saved to wishlist');};
+ window.rememberViewed=id=>{if(!id)return;recent=[String(id),...recent.filter(x=>x!==String(id))].slice(0,8);saveRecent();renderRecent();};
+ function renderWishlist(){const grid=$('wishlist-grid'),empty=$('wishlist-empty');if(!grid)return;grid.replaceChildren();const items=(window.PRODUCTS||[]).filter(p=>wishlist.includes(String(p.id)));empty.hidden=items.length>0;items.forEach(p=>{const card=createProductCard(p);const actions=document.createElement('div');actions.className='flex gap-2 px-4 pb-4';const move=document.createElement('button');move.className='flex-1 border border-hairline py-2 text-xs';move.textContent='Move to Cart';move.onclick=()=>{addToCart(p.id);window.toggleWishlist(p.id);};const remove=document.createElement('button');remove.className='border border-hairline px-3 py-2 text-xs';remove.textContent='Remove';remove.onclick=()=>window.toggleWishlist(p.id);actions.append(move,remove);card.append(actions);grid.append(card);});paintCount();}
+ function renderRecent(){const section=$('recently-viewed'),grid=$('recent-grid');if(!grid)return;const items=(window.PRODUCTS||[]).filter(p=>recent.includes(String(p.id)));section.hidden=!items.length;grid.replaceChildren();items.forEach(p=>grid.append(createProductCard(p)));}
+ const openWish=$('wishlist-open-btn');if(openWish)openWish.onclick=()=>{history.pushState({},'', '?wishlist=1');showWishlistPage();};
+ function showWishlistPage(){for(const id of ['home','collections','catalog','about','recently-viewed','customer-reviews']){const el=$(id);if(el)el.hidden=true;}const p=$('product');if(p)p.hidden=true;$('wishlist-page').hidden=false;renderWishlist();window.scrollTo({top:0,behavior:'smooth'});}
+ if(wishlistMode)showWishlistPage();
+ window.addEventListener('popstate',()=>{if(new URLSearchParams(location.search).get('wishlist')==='1')showWishlistPage();else location.reload();});
+ function populateReviewProducts(){const s=$('review-product');if(!s)return;for(const p of window.PRODUCTS||[]){const o=document.createElement('option');o.value=p.id;o.textContent=p.name;s.append(o);}}
+ async function loadReviews(){const db=window.ZivaSupabase?.client;if(!db)return;const {data,error}=await db.from('ziva_reviews').select('id,customer_name,rating,review_text,created_at').eq('approved',true).order('created_at',{ascending:false}).limit(12);const list=$('review-list');if(!list)return;list.replaceChildren();if(error){console.warn(error);return;}if(!data?.length){const p=document.createElement('p');p.className='text-center text-sm text-charcoal/50';p.textContent='Be the first customer to share a review.';list.append(p);return;}data.forEach(r=>{const card=document.createElement('article');card.className='review-card';const stars=document.createElement('p');stars.className='text-gold tracking-widest';stars.textContent='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);const quote=document.createElement('p');quote.className='text-sm leading-relaxed my-3';quote.textContent='“'+r.review_text+'”';const name=document.createElement('p');name.className='text-xs font-semibold uppercase tracking-wider';name.textContent=r.customer_name;card.append(stars,quote,name);list.append(card);});}
+ const form=$('review-form');if(form)form.onsubmit=async e=>{e.preventDefault();const auth=window.ZivaSupabase;if(!auth?.currentUser){$('review-message').textContent='Please sign in before submitting a review.';$('account-open-btn')?.click();return;}const payload={user_id:auth.currentUser.id,product_id:$('review-product').value||null,customer_name:$('review-name').value.trim(),rating:Number($('review-rating').value),review_text:$('review-text').value.trim(),approved:false};const {error}=await auth.client.from('ziva_reviews').insert(payload);$('review-message').textContent=error?error.message:'Thank you. Your review has been submitted for moderation.';if(!error)form.reset();};
+ async function loadSettings(){const db=window.ZivaSupabase?.client;if(!db)return;const {data,error}=await db.from('ziva_store_settings').select('*').eq('id',true).maybeSingle();if(error||!data)return;STORE_SETTINGS={...STORE_SETTINGS,...data};WHATSAPP_NUMBER=data.whatsapp_number||WHATSAPP_NUMBER;const b=$('delivery-offer');if(b)b.querySelector('span').innerHTML='FREE DELIVERY ON <b>PKR '+Number(data.free_delivery_threshold).toLocaleString('en-PK')+'+</b>';if(typeof renderCart==='function')renderCart();if(typeof showStore==='function'&&catalogueReady)showStore();const w=$('ziva-whatsapp-float');if(w)w.href='https://wa.me/'+WHATSAPP_NUMBER;}
+ function init(){if(!window.ZivaSupabase||!window.PRODUCTS?.length){setTimeout(init,150);return;}renderRecent();populateReviewProducts();renderWishlist();loadReviews();loadSettings();syncFromCloud();window.ZivaSupabase.client.auth.onAuthStateChange(()=>setTimeout(syncFromCloud,0));}
+ init();
+})();
+</script>
+<a id="ziva-whatsapp-float" href="https://wa.me/923343116775" target="_blank" rel="noopener noreferrer" aria-label="Chat with Ziva Jewels on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-10 4.5-10 10 0 1.77.46 3.44 1.27 4.9L2 22l5.25-1.28A9.95 9.95 0 0 0 12.04 22c5.5 0 10-4.5 10-10s-4.5-10-10-10Zm5.87 14.2c-.25.7-1.4 1.34-1.94 1.4-.5.06-1.14.09-1.83-.11-.42-.13-.96-.31-1.66-.6-2.92-1.26-4.82-4.2-4.97-4.4-.15-.2-1.19-1.58-.3-.5-.15.18-.31.4-.45.53-.15.15-.31.32-.13.63.18.31.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.23.57.35.08.13.08.72-.17 1.42Z"/></svg></a>
 
 </body>
 </html>
